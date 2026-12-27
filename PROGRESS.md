@@ -61,6 +61,9 @@
 - Post-deploy RapidAPI gateway checks (owner key used only inside the browser fetch, not printed): `classify` 200 (Billing/Duplicate charge/conf 0.98/Urgent), `extract-lead` 200 (Jonas Weber, Nordwind Logistics, High), `draft-reply` 200 (deferred pricing/integration specifics to a team member instead of inventing).
 - Railway project `agile-rebirth` (duplicate, no public domain) was deleted through Project Settings -> Danger -> Delete Project (typed confirmation). Railway shows "Your project is being deleted. You will have 48 hours to cancel the deletion."
 
+- Updated the RapidAPI Hub Docs tab README through Studio -> Docs: replaced the mock-only description with the live Gemini provider description (`gemini-flash-lite-latest`, schema-validated output, spend cap, 502/503 error notes), kept quick start, rules and plans. Saved, reloaded Studio (persisted), and reloaded the public Hub page: Gemini text renders, no "mock" text, plans table present.
+- Temporary local copies of the Gemini key used for setup were deleted after it was stored in Railway.
+
 ### Metrics (real, not projections)
 - Paying subscribers known to this session: 0. Hub ratings: none.
 - The Hub page shows "Subscribers 1" while logged in as the owner; that reflects the owner's own RapidAPI account, not a customer.

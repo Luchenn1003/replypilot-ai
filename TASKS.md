@@ -37,7 +37,7 @@ Updated: 2026-12-27
 - [x] Initiate deletion of duplicate Railway project `agile-rebirth` (48-hour grace period).
 
 ## Next
-- [ ] Update RapidAPI Hub Docs tab README (replace mock-provider wording with live Gemini description) and re-check Hub page.
+- [x] Update RapidAPI Hub Docs tab README (replace mock-provider wording with live Gemini description) and re-check Hub page: public page shows Gemini description, no "mock" text, no "Documentation is not set" warning, plans render.
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
 - [ ] Upload logo and add spotlight/tutorial content on the Hub listing.
 - [ ] Review the legacy `BASIC (Deprecated)` plan with RapidAPI support if it confuses buyers.
