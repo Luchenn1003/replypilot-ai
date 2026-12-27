@@ -46,6 +46,8 @@
 - Live direct tests after redeploy: `/health` 200, `/` 200; no key 401; wrong `X-API-Key` 401; empty message 422; extra field 422; all six endpoints with `X-API-Key` return 200 with `{success, data}`.
 - End-to-end RapidAPI gateway tests (owner key used only inside the browser fetch, not printed): `POST /api/v1/classify` 200, `POST /api/v1/draft-reply` 200, empty `message` 422 forwarded through the gateway. Invalid/unsubscribed key returns 403 from RapidAPI.
 - Duplicate project `agile-rebirth` remains (auto-deploys on push, no public domain); recommend removing/disconnecting it after owner confirmation.
+- RapidAPI Studio -> Hub Listing -> General: health check initially reported FAILURE; after the production env fix it reports SUCCESS (last check 12/27/2026 4:10:06 PM). The health path field is saved as `health` under the Base URL prefix (with trailing slash), resolving to `/health` (200).
+- Public Hub page `https://rapidapi.com/furceanulucian/api/replypilot-ai` reloaded and verified: "Documentation is not set" warning is gone, README plan table renders, plans show BASIC $0 / PRO $19 / ULTRA $49 / MEGA $99 (plus legacy `BASIC Deprecated`). "No Spotlights" remains; adding a spotlight/tutorial is optional marketing polish.
 
 ### Metrics (real, not projections)
 - Paying subscribers known to this session: 0. Hub ratings: none.

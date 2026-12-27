@@ -22,7 +22,8 @@ Updated: 2026-12-27
 - [x] Check repository history for leaked secrets: none found; staged diff scanned before commit `446680d`.
 
 ## Now / verify
-- [ ] Confirm RapidAPI Hub health check status after Base URL check runs again (optional).
+- [x] Confirm RapidAPI Hub health check status: SUCCESS after env fix (path `health` under Base URL `https://replypilot-ai-production.up.railway.app/`, checked 2026-12-27 4:10 PM).
+- [x] Confirm public Hub page shows documentation and README tables ("Documentation is not set" warning gone).
 
 ## Next (owner decisions or follow-up)
 - [ ] Remove or disconnect the duplicate Railway project `agile-rebirth` (or the duplicate service) so only `diligent-prosperity` deploys; confirm with owner before deleting.
