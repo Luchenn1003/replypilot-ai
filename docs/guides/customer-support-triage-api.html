@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to add AI customer support triage to any app with one API | ReplyPilot AI</title>
+  <meta name="description" content="A practical guide to adding AI support triage, reply drafting and lead extraction to your app with one JSON API. No LLM keys, prompts or model hosting to manage." />
+  <link rel="canonical" href="https://luchenn1003.github.io/replypilot-ai/guides/customer-support-triage-api.html" />
+  <meta property="og:title" content="How to add AI customer support triage to any app with one API" />
+  <meta property="og:description" content="Classify, route, draft replies and extract leads from customer messages with six JSON endpoints powered by Google Gemini." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://luchenn1003.github.io/replypilot-ai/guides/customer-support-triage-api.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Luchenn1003/replypilot-ai/main/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/logo.png" />
+  <style>
+    :root { --ink:#18122b; --muted:#5f5a73; --line:#e9e6f2; --bg:#f8f7fc; --indigo:#4338ca; --violet:#7c3aed; --deep:#120d2b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    a { color:var(--indigo); }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header.site { background: rgba(248,247,252,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; text-decoration:none; color:var(--ink); }
+    .brand img { width:34px; height:34px; border-radius:9px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:12px; font-weight:750; font-size:14.5px; text-decoration:none; background:linear-gradient(135deg,var(--indigo),var(--violet)); color:#fff; box-shadow:0 10px 24px rgba(91,33,182,.22); }
+    .btn-ghost { background:#fff; border:1px solid var(--line); color:var(--ink); box-shadow:none; }
+    article { padding: 52px 0 70px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.11em; font-size:12px; font-weight:800; color:var(--indigo); margin-bottom:10px; }
+    h1 { font-size: clamp(32px, 4.6vw, 46px); line-height:1.1; letter-spacing:-.03em; margin:0 0 16px; }
+    h2 { font-size: clamp(23px, 3vw, 30px); line-height:1.2; letter-spacing:-.02em; margin:42px 0 12px; }
+    h3 { font-size: 19px; margin: 28px 0 8px; }
+    .lead { font-size: 18.5px; color: var(--muted); margin: 0 0 26px; }
+    p { margin: 0 0 16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin: 22px 0; box-shadow: 0 6px 20px rgba(34,20,80,.04); }
+    pre { background:#150f33; color:#e9e4ff; border-radius:14px; padding:18px 18px; overflow:auto; font-size:13px; line-height:1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 14px 0 20px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background:#f1eefb; color:#4c1d95; padding:2px 6px; border-radius:6px; }
+    pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin: 16px 0 22px; font-size:14.5px; }
+    th, td { text-align:left; padding: 11px 14px; border-bottom:1px solid var(--line); vertical-align: top; }
+    th { background:#f4f2fb; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: none; }
+    .note { background:#f4f2fb; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14.5px; color:#403a56; margin: 18px 0; }
+    .cta { background: var(--deep); color:#fff; border-radius:18px; padding: 30px 28px; margin: 36px 0 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+    .cta h2 { margin:0 0 6px; font-size:24px; color:#fff; }
+    .cta p { margin:0; color:#c9c2e4; font-size:14.5px; }
+    .cta .btn { background:#fff; color:var(--deep); box-shadow:none; white-space:nowrap; }
+    footer { border-top:1px solid var(--line); padding: 26px 0 40px; color:var(--muted); font-size:14px; }
+    footer a { color: var(--muted); margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="ReplyPilot AI logo" /> ReplyPilot AI</a>
+      <a class="btn" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Start free</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <article>
+      <div class="eyebrow">Guide · 7 min read</div>
+      <h1>How to add AI customer support triage to any app with one API</h1>
+      <p class="lead">Every support inbox faces the same first five minutes: read the message, decide what kind of request it is, find the right queue, and reply. This guide shows how to automate that loop with six JSON endpoints — without an LLM key, prompt library or model hosting.</p>
+
+      <h2>Why triage is the expensive part</h2>
+      <p>Most teams don't struggle to write replies; they struggle to do it consistently at volume. An enquiry might be a refund request, a pre-sales question, a partnership pitch or a bug report. Routing the wrong one wastes agent time, and slow first responses lose leads. The work is repetitive, language-dependent and easy to structure — which makes it a good fit for a focused API.</p>
+      <p><a href="../index.html">ReplyPilot AI</a> exposes six endpoints behind the RapidAPI gateway, all powered by Google Gemini and validated against fixed schemas:</p>
+
+      <table>
+        <thead><tr><th>Endpoint</th><th>What you get</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /api/v1/classify</code></td><td>Category, subcategory, confidence, tone</td><td>Route tickets, flag urgent or angry messages</td></tr>
+          <tr><td><code>POST /api/v1/draft-reply</code></td><td>A reply draft that avoids inventing facts</td><td>Agent assist, suggested responses</td></tr>
+          <tr><td><code>POST /api/v1/rewrite</code></td><td>Rewritten text plus a list of improvements</td><td>Polish casual or unclear messages</td></tr>
+          <tr><td><code>POST /api/v1/extract-lead</code></td><td>Name, email, phone, company, interest level</td><td>Capture leads from forms, DMs and email</td></tr>
+          <tr><td><code>POST /api/v1/summarize</code></td><td>Summary, key points, sentiment</td><td>Handoffs and thread digests</td></tr>
+          <tr><td><code>POST /api/v1/detect-language</code></td><td>Language name, ISO code, confidence</td><td>Route to localized queues</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">Every endpoint takes the same minimal body — <code>{"message": "..."}</code> — with 1–5000 characters, and returns <code>{"success": true, "data": {...}}</code>.</div>
+
+      <h2>Step 1: get a key</h2>
+      <p>Subscribe to the free BASIC plan on <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">RapidAPI</a> (100 requests/month, no card needed). Copy your <code>X-RapidAPI-Key</code> from the API console. Paid plans start at $19/month for 500 requests, up to $99/month for 10,000.</p>
+
+      <h2>Step 2: classify and route an incoming message</h2>
+      <p>Suppose a customer writes: <em>“Our invoice #8821 shows two charges. Can you refund the duplicate? This is urgent.”</em></p>
+<pre><code>curl -X POST "https://replypilot-ai.p.rapidapi.com/api/v1/classify" \
+  -H "Content-Type: application/json" \
+  -H "X-RapidAPI-Key: YOUR_KEY" \
+  -H "X-RapidAPI-Host: replypilot-ai.p.rapidapi.com" \
+  -d '{"message":"Our invoice #8821 shows two charges. Can you refund the duplicate? This is urgent."}'</code></pre>
+      <p>The response is structured JSON you can branch on immediately:</p>
+<pre><code>{
+  "success": true,
+  "data": {
+    "category": "Billing",
+    "subcategory": "Duplicate charge",
+    "confidence": 0.98,
+    "tone": "Urgent"
+  }
+}</code></pre>
+      <p>In your app, that becomes a simple rule: route <code>Billing</code> to the finance queue, and escalate anything with <code>tone: "Urgent"</code> or low confidence to a human first.</p>
+
+      <h3>JavaScript example (Node 18+ or any edge runtime)</h3>
+<pre><code>const res = await fetch("https://replypilot-ai.p.rapidapi.com/api/v1/classify", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-RapidAPI-Key": process.env.RAPIDAPI_KEY,
+    "X-RapidAPI-Host": "replypilot-ai.p.rapidapi.com"
+  },
+  body: JSON.stringify({ message: ticket.body })
+});
+
+const { data } = await res.json();
+const queue = data.category === "Billing" ? "finance" : "support";
+const priority = data.tone === "Urgent" ? "high" : "normal";</code></pre>
+
+      <h3>Python example</h3>
+<pre><code>import os, requests
+
+resp = requests.post(
+    "https://replypilot-ai.p.rapidapi.com/api/v1/draft-reply",
+    headers={
+        "X-RapidAPI-Key": os.environ["RAPIDAPI_KEY"],
+        "X-RapidAPI-Host": "replypilot-ai.p.rapidapi.com",
+    },
+    json={"message": customer_message},
+    timeout=20,
+)
+print(resp.json()["data"]["reply"])</code></pre>
+
+      <h2>Step 3: draft the reply without inventing policies</h2>
+      <p>The draft-reply endpoint is deliberately constrained: its prompt forbids inventing prices, discounts, policies, dates, statuses or commitments. If the answer depends on information the customer didn't provide, the draft asks for it or defers to a team follow-up instead of guessing. That makes the output safe to use as an agent suggestion — a human still sends the message.</p>
+      <p>You can pass a thread through <code>/summarize</code> first to produce a short summary and key points, then feed the latest message to <code>/draft-reply</code>. This works well for handoffs between shifts.</p>
+
+      <h2>Step 4: capture leads from the same inbox</h2>
+      <p>Sales enquiries arrive as plain text all day. <code>/extract-lead</code> turns them into fields your CRM can accept:</p>
+<pre><code>{
+  "success": true,
+  "data": {
+    "name": "Elena",
+    "email": "elena@brightwave.example",
+    "phone": "",
+    "company": "Brightwave",
+    "interest_level": "High"
+  }
+}</code></pre>
+      <p>Run it on contact forms, chat transcripts and DM exports. Empty fields come back as empty strings, so a simple <code>if (lead.email)</code> check is enough before creating a CRM record.</p>
+
+      <h2>Handling errors like a production service</h2>
+      <p>The API is designed for predictable failure. Your integration should handle three status codes:</p>
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th><th>What your code should do</th></tr></thead>
+        <tbody>
+          <tr><td><code>429</code></td><td>Rate limit: 120 requests/minute per user</td><td>Read the <code>Retry-After</code> header and back off</td></tr>
+          <tr><td><code>503</code></td><td>Upstream model temporarily unavailable or monthly spend cap reached</td><td>Retry after <code>Retry-After</code> seconds; queue the message</td></tr>
+          <tr><td><code>502</code></td><td>Upstream returned invalid output</td><td>Retry once, then hand off to a human</td></tr>
+        </tbody>
+      </table>
+      <p>The service already retries transient upstream failures once automatically, so your own retry can be conservative.</p>
+
+      <h2>Best practices from day one</h2>
+      <ul>
+        <li><strong>Keep the raw message.</strong> Store the original text alongside the structured result so you can audit classifications later.</li>
+        <li><strong>Escalate low confidence.</strong> Route messages with <code>confidence &lt; 0.6</code> to a human review queue.</li>
+        <li><strong>Never auto-send draft replies.</strong> Use them as suggestions in an agent UI until you've measured quality on your own traffic.</li>
+        <li><strong>Detect language before translation.</strong> Call <code>/detect-language</code> first and route to a localized queue when needed.</li>
+        <li><strong>Batch smartly.</strong> One request per operation keeps latency low and costs predictable; avoid sending the same message to multiple endpoints when one answer is enough.</li>
+      </ul>
+
+      <h2>What it costs</h2>
+      <p>Start on the free BASIC plan with 100 requests/month to validate the flow. The PRO plan ($19/month, 500 requests) fits a small team triaging a few dozen tickets per week; ULTRA ($49, 2,000) and MEGA ($99, 10,000) cover larger volumes. Billing and cancellation run through RapidAPI, and every plan includes all six endpoints and live Gemini output.</p>
+
+      <div class="cta">
+        <div>
+          <h2>Try it on your own message</h2>
+          <p>Free tier · 100 requests/month · No LLM key required</p>
+        </div>
+        <a class="btn" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Start free on RapidAPI →</a>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <a href="../index.html">Home</a>
+      <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai" target="_blank" rel="noopener">RapidAPI listing</a>
+      <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai/tutorials/build-ai-support-triage-in-10-minutes-with-replypilot-ai" target="_blank" rel="noopener">Tutorial</a>
+      <a href="https://github.com/Luchenn1003/replypilot-ai" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
