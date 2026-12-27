@@ -56,6 +56,8 @@ Updated: 2026-12-27
 
 ## 2. X / Twitter (owner's account)
 
+- **Published 2026-12-27:** https://x.com/Luchenn1003 (profile customized with logo/bio/website).
+
 **Single post (under 280 characters)**
 
 > Customer messages in, structured JSON out.

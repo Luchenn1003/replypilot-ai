@@ -2,6 +2,22 @@
 
 ## 2026-12-27
 
+### Launch channel: X (Twitter) (owner-approved and customized via Brave)
+- Owner connected X in Brave; used `browse` to customize profile and launch.
+- Set display name to `Luchenn1003` and verified handle `@Luchenn1003`.
+- Uploaded `assets/logo.png` as profile picture; setup flow completed (skipped header/location).
+- Set Website to `https://luchenn1003.github.io/replypilot-ai/` and Bio: "Indie dev building ReplyPilot AI — AI API for customer support triage and lead capture. Python, FastAPI, Gemini, RapidAPI."
+- Published launch post: "ReplyPilot AI is live on RapidAPI — six JSON endpoints for support: classify, draft-reply, extract-lead, summarize, rewrite, detect-language. Gemini-powered. Free BASIC: 100 req/mo. PRO $19/mo • ULTRA $49 • MEGA $99. https://rapidapi.com/furceanulucian/api/replypilot-ai/"
+- Verified post live on timeline (13s ago).
+
+### Launch channel: X (Twitter) (owner-approved and customized via Brave)
+- Owner connected X in Brave; used `browse` to customize profile and launch.
+- Set display name to `Luchenn1003` and verified handle `@Luchenn1003`.
+- Uploaded `assets/logo.png` as profile picture; setup flow completed (skipped header/location).
+- Set Website to `https://luchenn1003.github.io/replypilot-ai/` and Bio: "Indie dev building ReplyPilot AI — AI API for customer support triage and lead capture. Python, FastAPI, Gemini, RapidAPI."
+- Published launch post: "ReplyPilot AI is live on RapidAPI — six JSON endpoints for support: classify, draft-reply, extract-lead, summarize, rewrite, detect-language. Gemini-powered. Free BASIC: 100 req/mo. PRO $19/mo • ULTRA $49 • MEGA $99. https://rapidapi.com/furceanulucian/api/replypilot-ai/"
+- Verified post live on timeline (13s ago).
+
 ### Alternative distribution channel: dev.to (owner-approved after LinkedIn failed)
 - Owner said LinkedIn sign-in did not work and asked to use another way to promote, then asked to customize the dev.to profile with name `Luchenn1003`.
 - Using `browse` on the owner's Brave browser, the existing dev.to session was already signed in as `@furceanu_lucian`.

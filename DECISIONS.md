@@ -2,6 +2,11 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-020 - X (Twitter) as second launch channel
+- **Date:** 2026-12-27
+- **Decision:** Use the owner's connected X account (`@Luchenn1003`) via `browse`. Customize the profile with the brand logo and bio. Launch the single-post announcement.
+- **Consequences:** Profile and post live at `https://x.com/Luchenn1003`. All marketing claims (plans, free tier, endpoints) are verified.
+
 ## D-019 - dev.to as alternative launch channel after LinkedIn sign-in failed
 - **Date:** 2026-12-27
 - **Context:** LinkedIn promotion required the owner's sign-in; Cloudflare and LinkedIn's reCAPTCHA blocked the automated browser, handoffs timed out, and the owner said LinkedIn did not work and asked for another way to promote. The owner then asked to customize the dev.to profile with the name `Luchenn1003`.
