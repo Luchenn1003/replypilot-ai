@@ -5,9 +5,9 @@ from pydantic import BaseModel, ConfigDict
 from typing import Optional, List
 import os
 
-from.middleware.rate_limit import RateLimiter
-from providers.mock import MockAIProvider
-from providers.base import AIProvider
+from .middleware.rate_limit import RateLimiter
+from .providers.mock import MockAIProvider
+from .providers.base import AIProvider
 
 app = FastAPI(
     title="ReplyPilot AI",
