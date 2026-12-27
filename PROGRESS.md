@@ -2,6 +2,14 @@
 
 ## 2026-12-27
 
+### RapidAPI plans repaired (subscription plans fix)
+- Public Hub pricing page showed the legacy `BASIC (Deprecated)` plan (500,000 req/mo) alongside active plans because the owner account was still subscribed to it; Studio could not edit or delete that plan.
+- Fix: in the public pricing page cancelled the legacy subscription (reason: Switching to a different plan, typed confirmation), then subscribed the owner account to the current BASIC free plan (100 req/mo) when it showed "Start Free Plan".
+- In Studio -> Hub Listing -> More -> Monetize -> Public Plans, opened PRO -> Edit and enabled **Recommended Plan**; saved via the dialog's Save Changes and verified after full reload (`checked=true`).
+- Verified public pricing page and Hub listing after reload: no `Deprecated` plan, no 500,000 quota; plans show Basic $0 (100/mo), Pro $19 (500/mo, Recommended ⭐️), Ultra $49 (2,000/mo), Mega $99 (10,000/mo). Hub listing now shows "Subscribed to BASIC" for the owner account.
+- RapidAPI Zendesk support form remains blocked by Cloudflare Turnstile, so no support ticket is needed for plans anymore.
+- LinkedIn: owner approved the LinkedIn launch post; the LinkedIn tab is still on Cloudflare "Performing security verification" / "Just a moment..." for automated browser access, so posting waits for the owner to complete sign-in.
+
 ### Funnel, SEO and distribution prep
 - Published a static landing page on GitHub Pages from `main` / `/docs` (commit `2858c27`): https://luchenn1003.github.io/replypilot-ai/. Verified via browser: title, H1, logo loaded, pricing and CTAs render.
 - Added `robots.txt`, `sitemap.xml`, canonical + Open Graph/Twitter tags and `SoftwareApplication` JSON-LD (commit `455729c`). Added guide page `docs/guides/customer-support-triage-api.html` linking to the RapidAPI listing and tutorial. All four URLs returned HTTP 200.

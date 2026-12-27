@@ -2,6 +2,12 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-018 - Repair subscription plans via public cancel/re-subscribe and mark PRO Recommended
+- **Date:** 2026-12-27
+- **Context:** The public Hub and pricing page showed a legacy `BASIC (Deprecated)` free plan (500,000 requests/month) next to the four active plans, which confused buyers and undercut paid tiers. The legacy plan was the owner account's original subscription and could not be edited or removed from Studio Public Plans (no delete control, blank Private Plans view). RapidAPI's Zendesk support form was blocked by Cloudflare Turnstile in the automated browser.
+- **Decision:** From the public pricing page, cancel the owner account's legacy subscription (reason "Switching to a different plan"), then subscribe the owner account to the current BASIC free plan; mark PRO as **Recommended** in Studio -> Monetize -> Public Plans so the paid entry tier is highlighted.
+- **Consequences:** The legacy plan no longer appears on the public pricing page or Hub listing; verified after full reload. Owner account is on the current BASIC plan (100 req/month, no charge as API owner). Active plans: BASIC free 100/mo, PRO $19 500/mo (Recommended), ULTRA $49 2,000/mo, MEGA $99 10,000/mo. No new subscribers or revenue changed (still 0 paying customers).
+
 ## D-017 - Owned landing page and launch kit as the conversion funnel
 - **Date:** 2026-12-27
 - **Context:** The product is live with real Gemini output and paid plans, but revenue is 0 and there is no owned web presence beyond GitHub and the RapidAPI listing. The owner asked to move from finishing the product to making money.

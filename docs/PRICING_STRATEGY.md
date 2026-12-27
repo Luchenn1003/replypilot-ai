@@ -9,7 +9,7 @@
 | ULTRA | $49 | 2,000 | $24.50 | Growing support / sales teams |
 | MEGA | $99 | 10,000 | $9.90 | High-volume automation |
 
-A legacy `BASIC (Deprecated)` free plan from RapidAPI's default setup is still visible on the Hub and cannot be edited in Studio.
+PRO is marked **Recommended** on the Hub. The original legacy free plan (from RapidAPI's default setup) was cancelled from the owner's RapidAPI account and is no longer shown on the Hub or pricing page.
 
 ## Rationale
 

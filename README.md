@@ -107,7 +107,7 @@ python -m pytest -q
 | ULTRA | $49 | 2,000 |
 | MEGA | $99 | 10,000 |
 
-A legacy `BASIC (Deprecated)` free plan also appears on the Hub because RapidAPI keeps the original default plan; it cannot be edited in Studio. Pricing rationale: [docs/PRICING_STRATEGY.md](docs/PRICING_STRATEGY.md).
+PRO is marked **Recommended** on the Hub. The original legacy free plan was cancelled from the owner account and is no longer shown. Pricing rationale: [docs/PRICING_STRATEGY.md](docs/PRICING_STRATEGY.md).
 
 ## Project documentation
 

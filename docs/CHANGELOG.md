@@ -10,8 +10,10 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 - `docs/LAUNCH_KIT.md` with ready-to-post, honest launch copy for owner-approved channels.
 - GitHub repository website and RapidAPI Hub website now point to the landing page.
 
+### Fixed
+- RapidAPI plans repaired: legacy `BASIC (Deprecated)` plan removed from the public Hub and pricing page by cancelling the owner's legacy subscription and re-subscribing to the current BASIC plan; PRO is now flagged **Recommended**.
+
 ### Planned
-- Remove/hide the legacy `BASIC (Deprecated)` plan on the RapidAPI listing (needs RapidAPI support).
 - Response caching for identical requests; per-endpoint evaluation set with realistic messages.
 
 ## [1.1.0] - 2026-12-27
