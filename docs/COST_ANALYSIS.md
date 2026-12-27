@@ -7,7 +7,7 @@
 | Item | Cost today | Notes |
 |---|---|---|
 | RapidAPI subscription | $0 | Provider account; payout method configured via PayPal |
-| Railway hosting | Usage-based; trial credit active (dashboard showed "$4.97 left / 28 days" on 2026-12-27) | Small FastAPI container, single replica, EU West. Railway Hobby is commonly $5/month including usage credit; confirm current plan pricing |
+| Railway hosting | Usage-based; trial credit active (dashboard showed "$4.97 left / 28 days" on 2026-12-27) | Two small FastAPI services currently run the same repo in separate projects (`diligent-prosperity` serves production; `agile-rebirth` is a duplicate to remove), single replica each, EU West. Railway Hobby is commonly $5/month including usage credit; confirm current plan pricing |
 | LLM provider | $0 | `MockAIProvider` makes no external calls |
 | Domain/SSL | $0 | RapidAPI gateway domain + Railway-provided HTTPS |
 | Payment fees | Only when paid subscriptions exist | RapidAPI handles billing and pays out; platform fee applies to paid plans (historically 20%; verify current terms) |

@@ -2,6 +2,12 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-013 - Production domain belongs to Railway project `diligent-prosperity`
+- **Date:** 2026-12-27
+- **Context:** After deploying commit `446680d`, the public URL `https://replypilot-ai-production.up.railway.app` returned 503 "API authentication is not configured" even though the `agile-rebirth` container had the environment variables. Railway Settings -> Networking showed `agile-rebirth` has no public domain; the domain is attached to the service `replypilot-ai` in a second project, `diligent-prosperity`, which also auto-deploys from `main` and lacked the variables.
+- **Decision:** Treat `diligent-prosperity` service `replypilot-ai` as production and configure `RAPIDAPI_PROXY_SECRET` and `APP_API_KEY` there (also kept in `agile-rebirth` for now). Document both projects until the duplicate is cleaned up with the owner.
+- **Consequences:** Both projects rebuild on every push and hold the same secrets. Removing `agile-rebirth` has no customer-facing impact while `diligent-prosperity` keeps the domain and variables.
+
 ## D-012 - Verify RapidAPI gateway calls with `X-RapidAPI-Proxy-Secret`
 - **Date:** 2026-12-27
 - **Context:** RapidAPI validates `X-RapidAPI-Key` at the gateway and does not forward it upstream, so the original `require_api_key` produced 401 for every real subscriber.

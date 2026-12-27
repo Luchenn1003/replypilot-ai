@@ -37,6 +37,16 @@
 - Added `tests/test_api.py` (30 tests, all passing locally with Python 3.12, pytest 8.1.1, httpx 0.27.0).
 - Added `README.md`, `docs/` (API docs, roadmap, business plan, competitor analysis, pricing, security review, cost analysis, changelog), `TASKS.md`, `PROGRESS.md`, `DECISIONS.md`.
 
+### Deployment verification (commit 446680d)
+- Pushed `446680d` ("Verify RapidAPI proxy secret, harden rate limiting, add tests and docs") to `origin/main`; 30 pytest tests passed locally before commit (including a non-ASCII credential comparison test).
+- Removed previously tracked `__pycache__`/`.pyc` files from git and added a `.gitignore`; scanned the staged diff for the proxy secret, `rp_*` app key and long `X-RapidAPI-Key`/`sk-` patterns: 0 matches.
+- Railway project `agile-rebirth` deployed `446680d` successfully. However, the public URL `https://replypilot-ai-production.up.railway.app` returned `503 API authentication is not configured on the server`.
+- Diagnosed via Railway console (`/proc/1/environ` showed both variables present in `agile-rebirth`) and Settings -> Networking: `agile-rebirth` has no public domain. The live domain is attached to service `replypilot-ai` in the second Railway project `diligent-prosperity`, which also auto-deploys from `main` and had no service variables.
+- Added `RAPIDAPI_PROXY_SECRET` and `APP_API_KEY` to `diligent-prosperity` through the Raw Editor, clicked Deploy, and confirmed the deployment came Online and both variable names persisted after reload (values never logged).
+- Live direct tests after redeploy: `/health` 200, `/` 200; no key 401; wrong `X-API-Key` 401; empty message 422; extra field 422; all six endpoints with `X-API-Key` return 200 with `{success, data}`.
+- End-to-end RapidAPI gateway tests (owner key used only inside the browser fetch, not printed): `POST /api/v1/classify` 200, `POST /api/v1/draft-reply` 200, empty `message` 422 forwarded through the gateway. Invalid/unsubscribed key returns 403 from RapidAPI.
+- Duplicate project `agile-rebirth` remains (auto-deploys on push, no public domain); recommend removing/disconnecting it after owner confirmation.
+
 ### Metrics (real, not projections)
 - Paying subscribers known to this session: 0. Hub ratings: none.
 - The Hub page shows "Subscribers 1" while logged in as the owner; that reflects the owner's own RapidAPI account, not a customer.

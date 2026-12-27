@@ -15,14 +15,17 @@ Updated: 2026-12-27
 - [x] Improve rate limiter (per RapidAPI user, JSON 429, Retry-After, exempt health/docs, sweep).
 - [x] Add pytest suite (30 tests) and `requirements-dev.txt`.
 - [x] Write README, docs set, TASKS/PROGRESS/DECISIONS.
-- [x] Set `RAPIDAPI_PROXY_SECRET` and `APP_API_KEY` in Railway variables.
+- [x] Set `RAPIDAPI_PROXY_SECRET` and `APP_API_KEY` in Railway variables (project `diligent-prosperity`, the project that owns the public domain; also set in duplicate project `agile-rebirth`).
+- [x] Push commit `446680d` with auth fix, tests and docs; Railway auto-deploy succeeded (`diligent-prosperity` and `agile-rebirth`).
+- [x] Verify live `/health` 200, `/` 200, 401 for missing/wrong key, 422 for empty/extra fields, 200 for all six endpoints with `APP_API_KEY`.
+- [x] Verify RapidAPI gateway calls with owner key: `/api/v1/classify` 200, `/api/v1/draft-reply` 200, empty message 422; unsubscribed key 403 from RapidAPI.
+- [x] Check repository history for leaked secrets: none found; staged diff scanned before commit `446680d`.
 
 ## Now / verify
-- [ ] Push commit with auth fix and docs; confirm Railway auto-deploy succeeds.
-- [ ] Verify live `/health`, direct call with `APP_API_KEY`, and gateway call through RapidAPI with owner key.
-- [ ] Check repository history for any leaked secrets.
+- [ ] Confirm RapidAPI Hub health check status after Base URL check runs again (optional).
 
 ## Next (owner decisions or follow-up)
+- [ ] Remove or disconnect the duplicate Railway project `agile-rebirth` (or the duplicate service) so only `diligent-prosperity` deploys; confirm with owner before deleting.
 - [ ] **Owner decision:** approve real LLM provider budget/key, or mark the RapidAPI listing as beta/demo until then.
 - [ ] Implement `OpenAIProvider` (or chosen vendor) with prompts, JSON validation, spend cap and kill switch.
 - [ ] Add per-endpoint evaluation tests for real outputs.

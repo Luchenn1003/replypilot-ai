@@ -32,9 +32,10 @@ Client -> RapidAPI gateway -> Railway (FastAPI, Docker) -> AIProvider
 ```
 
 - **Framework:** Python 3.11, FastAPI 0.110, Pydantic 2.6, Uvicorn.
-- **Hosting:** Railway service `replypilot-ai` in project `agile-rebirth`, URL `https://replypilot-ai-production.up.railway.app`.
+- **Hosting (production):** Railway service `replypilot-ai` in project `diligent-prosperity`, URL `https://replypilot-ai-production.up.railway.app` (this is the domain behind the RapidAPI Base URL).
+- **Duplicate project:** Railway project `agile-rebirth` also runs service `replypilot-ai` from the same repository with the same variables, but has no public domain. It can be removed to avoid double deployments and usage.
 - **Marketplace:** RapidAPI API `replypilot-ai` (provider `12552347`), gateway `https://replypilot-ai.p.rapidapi.com`.
-- **Source:** this repository; pushes to `main` auto-deploy on Railway.
+- **Source:** this repository; pushes to `main` auto-deploy on both Railway services (`diligent-prosperity` serves production).
 
 ## Authentication
 
