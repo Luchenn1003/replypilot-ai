@@ -39,7 +39,8 @@ Client -> RapidAPI gateway -> Railway (FastAPI, Docker) -> AIProvider
 - **Hosting (production):** Railway service `replypilot-ai` in project `diligent-prosperity`, URL `https://replypilot-ai-production.up.railway.app` (this is the domain behind the RapidAPI Base URL).
 - **Duplicate project:** Railway project `agile-rebirth` also ran service `replypilot-ai` from the same repository with the same variables but no public domain. It is scheduled for permanent deletion (48-hour Railway grace period started 2026-12-27).
 - **Marketplace:** RapidAPI API `replypilot-ai` (provider `12552347`), gateway `https://replypilot-ai.p.rapidapi.com`.
-- **Source:** this repository; pushes to `main` auto-deploy on both Railway services (`diligent-prosperity` serves production).
+- **Source:** this repository; pushes to `main` auto-deploy on Railway (`diligent-prosperity` serves production).
+- **Listing assets:** logo, long description, website link, a published tutorial on the Hub Tutorials tab and a Spotlight are live on the RapidAPI Hub page.
 
 ## Authentication
 

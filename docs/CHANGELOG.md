@@ -5,7 +5,7 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 ## [Unreleased]
 
 ### Planned
-- Publish the updated README on the RapidAPI Hub Docs tab (remove mock-provider wording).
+- Remove/hide the legacy `BASIC (Deprecated)` plan on the RapidAPI listing (needs RapidAPI support).
 - Response caching for identical requests; per-endpoint evaluation set with realistic messages.
 
 ## [1.1.0] - 2026-12-27
@@ -18,6 +18,8 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 - Clean provider error mapping: `503` with `Retry-After` for transient, disabled or over-budget cases; `502` for provider auth or invalid output; one retry on transient failures.
 - `AIProviderError` in `app/providers/base.py`; `GET /health` now reports the active `provider`.
 - `.env.example`, `tests/test_gemini_provider.py` (14 tests; 44 tests total), `httpx==0.27.0` pinned in `requirements.txt`.
+- Launch assets: original brand logo (`assets/logo.png`), runnable Node.js and Python examples, and `docs/TUTORIAL_SUPPORT_TRIAGE.md`.
+- RapidAPI Hub listing polish: uploaded logo, long description, website link, published tutorial and Spotlight (duplicate tutorial removed).
 
 ### Changed
 - Deployed provider switched from `MockAIProvider` to `GeminiProvider`; the mock remains the fallback when no key is set or `AI_PROVIDER=mock`.

@@ -2,6 +2,18 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-016 - Hub listing polish and owned-channel launch assets
+- **Date:** 2026-12-27
+- **Context:** The API was technically live with real AI, but the RapidAPI listing lacked a logo, long description, website link, tutorial and spotlight, which weakens click-through and trust. The owner asked the assistant to continue the launch autonomously.
+- **Decision:** Generate an original 500x500 brand logo (`assets/logo.png`) and upload it to the Hub listing; add a 2,200-character long description and link the GitHub repository as the website; publish a written tutorial ("Build AI support triage in 10 minutes with ReplyPilot AI") on the Hub Tutorials tab and feature it as the listing Spotlight; keep runnable Node.js and Python examples plus the tutorial Markdown in the repository. Where the tutorial editor created a duplicate row, remove the extra copy and keep the URL used by the Spotlight. Do not post on third-party social accounts without explicit per-platform approval; distribution work stays on owned properties until the owner chooses channels.
+- **Consequences:** The Hub page now shows branded icon/thumbnail, long description, website, tutorial and spotlight, verified after reload. The tutorial was created twice by the editor; the duplicate was deleted via the card hover menu ("Delete Tutorial"), leaving one published copy. A legacy "BASIC (Deprecated)" plan still appears on the public page; removing it needs RapidAPI support. Revenue remains dependent on driving qualified traffic to the listing.
+
+## D-015 - Delete duplicate Railway project `agile-rebirth`
+- **Date:** 2026-12-27
+- **Context:** Railway project `diligent-prosperity` owns the production domain (`replypilot-ai-production.up.railway.app`) and serves the RapidAPI gateway. Project `agile-rebirth` ran the same repo and secrets with no public domain, causing duplicate auto-deploys and cost. The owner approved removal.
+- **Decision:** Delete `agile-rebirth` from Railway Project Settings -> Danger. Railway starts a 48-hour grace period before permanent deletion.
+- **Consequences:** Only `diligent-prosperity` should auto-deploy after the grace period. Until then, do not assume pushes stop on `agile-rebirth`; verify the project is gone after 2026-12-29.
+
 ## D-014 - Live AI provider: Google Gemini free tier with spend cap and mock fallback
 - **Date:** 2026-12-27
 - **Context:** Owner confirmed using a real LLM and asked to launch and monetize; paid plans were live while the API still returned static mock data. The owner had no existing LLM key configured. A Google AI Studio free-tier key was created in the owner's logged-in browser and stored only in Railway variables (`diligent-prosperity`).

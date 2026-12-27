@@ -64,6 +64,13 @@
 - Updated the RapidAPI Hub Docs tab README through Studio -> Docs: replaced the mock-only description with the live Gemini provider description (`gemini-flash-lite-latest`, schema-validated output, spend cap, 502/503 error notes), kept quick start, rules and plans. Saved, reloaded Studio (persisted), and reloaded the public Hub page: Gemini text renders, no "mock" text, plans table present.
 - Temporary local copies of the Gemini key used for setup were deleted after it was stored in Railway.
 
+- Hub listing polish: generated `assets/logo.png` (500x500 indigo-violet rounded square with reply arrow) and uploaded via Hub Listing -> General; RapidAPI serves a 175x175 branded thumbnail/icon (`rapidapi-prod-apis.s3.amazonaws.com/ea2ca49e-beff-4dcf-bc80-b1714418ae83.png`). Added a 2,200-character long description and GitHub repository website link; both persisted after reload.
+- Added `examples/nodejs_quickstart.mjs`, `examples/python_quickstart.py` and `docs/TUTORIAL_SUPPORT_TRIAGE.md`, committed as `ddc2d87`.
+- Published the tutorial "Build AI support triage in 10 minutes with ReplyPilot AI" on the Hub Tutorials tab. The editor created two identical rows; deleted the extra `-1` row through the card hover menu ("Delete Tutorial") and verified exactly one tutorial remains and renders its content.
+- Added a Spotlight pointing to the published tutorial; public Hub page verified after reload showing logo, long description, "Powered by Google Gemini" docs, Spotlight, tutorial and plan cards (BASIC/PRO/ULTRA/MEGA plus legacy BASIC Deprecated).
+- Provider dashboard Users tab showed Paid Users (0), Free Users (1) (owner account); Analytics showed 8 API calls with 25% error rate for the last 7 days, from our own verification calls. Not customer traffic.
+- Re-checked repo working tree clean after push; 44 tests still passing.
+
 ### Metrics (real, not projections)
 - Paying subscribers known to this session: 0. Hub ratings: none.
 - The Hub page shows "Subscribers 1" while logged in as the owner; that reflects the owner's own RapidAPI account, not a customer.

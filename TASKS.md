@@ -36,10 +36,17 @@ Updated: 2026-12-27
 - [x] Verify live `/health` shows `provider: gemini`; direct `X-API-Key` calls all six endpoints return real Gemini JSON; gateway calls (`classify`, `extract-lead`, `draft-reply`) return 200 with real Gemini JSON.
 - [x] Initiate deletion of duplicate Railway project `agile-rebirth` (48-hour grace period).
 
-## Next
+## Launch polish (done 2026-12-27)
 - [x] Update RapidAPI Hub Docs tab README (replace mock-provider wording with live Gemini description) and re-check Hub page: public page shows Gemini description, no "mock" text, no "Documentation is not set" warning, plans render.
+- [x] Generate an original 500x500 brand logo (`assets/logo.png`) and upload it to the Hub listing; public page serves the branded thumbnail/icon.
+- [x] Add a long description (2,200 chars) and GitHub repository website link in Hub Listing -> General; confirmed persisted after reload.
+- [x] Add runnable quick-start examples (`examples/nodejs_quickstart.mjs`, `examples/python_quickstart.py`) and a tutorial document (`docs/TUTORIAL_SUPPORT_TRIAGE.md`); commit `ddc2d87`.
+- [x] Publish the tutorial on the Hub Tutorials tab; removed the duplicate row created by the editor ("Successfully deleted tutorial"), leaving one published tutorial.
+- [x] Add a Spotlight linking the published tutorial; public page shows logo, long description, tutorial and spotlight with live Gemini wording.
+
+## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
-- [ ] Upload logo and add spotlight/tutorial content on the Hub listing.
-- [ ] Review the legacy `BASIC (Deprecated)` plan with RapidAPI support if it confuses buyers.
+- [ ] Remove or hide the legacy `BASIC (Deprecated)` plan on the Hub page (needs RapidAPI support; current public plans are BASIC free, PRO $19, ULTRA $49, MEGA $99).
+- [ ] Drive qualified traffic to the listing (owned channels: GitHub topics/release; paid or community channels require owner's accounts/approval).
 - [ ] Dependency refresh + vulnerability scan.
-- [ ] Weekly RapidAPI analytics review after launch traffic begins.
+- [ ] Weekly RapidAPI analytics review once real traffic begins (baseline from our own tests: 8 API calls, 25% error rate; 0 paid users, 1 free user = owner).
