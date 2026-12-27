@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReplyPilot AI - AI customer support &amp; lead API</title>
+  <meta name="description" content="ReplyPilot AI turns customer messages into structured JSON: classify enquiries, draft replies, extract leads, summarize conversations and detect language. Powered by Google Gemini. Free tier on RapidAPI." />
+  <meta property="og:title" content="ReplyPilot AI - AI customer support &amp; lead API" />
+  <meta property="og:description" content="Six JSON endpoints for support triage, lead extraction and reply drafting. Powered by Google Gemini. Start free on RapidAPI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Luchenn1003/replypilot-ai/main/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ReplyPilot AI - AI customer support &amp; lead API" />
+  <meta name="twitter:description" content="Classify, reply, rewrite, extract leads, summarize and detect language with one JSON API. Start free on RapidAPI." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Luchenn1003/replypilot-ai/main/assets/logo.png" />
+  <link rel="icon" href="assets/logo.png" />
+  <style>
+    :root {
+      --ink: #18122b;
+      --muted: #5f5a73;
+      --line: #e9e6f2;
+      --card: #ffffff;
+      --bg: #f8f7fc;
+      --indigo: #4338ca;
+      --violet: #7c3aed;
+      --deep: #120d2b;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(34, 20, 80, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header.site {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(248, 247, 252, .88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 12px rgba(67,56,202,.22); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600; color: #4b4660; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--indigo); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 12px; font-weight: 750; font-size: 15px;
+      text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--indigo), var(--violet)); color: #fff; box-shadow: 0 10px 24px rgba(91, 33, 182, .25); }
+    .btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+    .btn-sm { padding: 9px 14px; font-size: 13.5px; border-radius: 10px; }
+    .hero {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(124,58,237,.55), transparent 60%),
+        radial-gradient(700px 420px at 0% 100%, rgba(67,56,202,.50), transparent 60%),
+        var(--deep);
+      color: #fff; padding: 86px 0 112px; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 26px 26px; mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16); font-size: 13px; font-weight: 650; color: #e9e4ff; margin-bottom: 20px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.15); }
+    h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 20px; font-weight: 850; }
+    .hero p.lead { font-size: 18px; color: #cfc9e6; max-width: 560px; margin: 0 0 30px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+    .hero-note { font-size: 13px; color: #a9a1c7; }
+    .code-card {
+      background: #0d0920; border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius);
+      box-shadow: 0 30px 70px rgba(0,0,0,.35); overflow: hidden;
+    }
+    .code-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.09); color: #a9a1c7; font-size: 12px; font-weight: 650; }
+    .code-dots { display: flex; gap: 5px; margin-right: 6px; }
+    .code-dots i { width: 9px; height: 9px; border-radius: 50%; background: #3b3557; display: block; }
+    pre { margin: 0; padding: 18px 18px 20px; overflow: auto; font-size: 13px; line-height: 1.65; color: #e9e4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tok-k { color: #c4b5fd; } .tok-s { color: #86efac; } .tok-c { color: #8d85a8; }
+    section { padding: 78px 0; }
+    .section-head { max-width: 660px; margin-bottom: 38px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: 12px; font-weight: 800; color: var(--indigo); margin-bottom: 10px; }
+    h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 17px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 6px 20px rgba(34,20,80,.04); }
+    .card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .card code { font-size: 12.5px; background: #f1eefb; color: #4c1d95; padding: 2px 6px; border-radius: 6px; }
+    .icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #eef2ff, #f3e8ff); color: var(--indigo); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-weight: 850; font-size: 15px; }
+    .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .step-num { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; align-items: center; justify-content: center; background: var(--indigo); color: #fff; font-weight: 800; font-size: 13px; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 8px; font-size: 17px; }
+    .step p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .step pre { background: #150f33; border-radius: 12px; font-size: 12.5px; }
+    .pricing { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #fff; display: flex; flex-direction: column; gap: 12px; }
+    .plan.featured { border-color: #c4b5fd; box-shadow: 0 14px 34px rgba(91,33,182,.12); position: relative; }
+    .plan .tag { position: absolute; top: -11px; left: 18px; background: var(--indigo); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; letter-spacing: .04em; }
+    .plan .name { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+    .plan .price { font-size: 32px; font-weight: 850; letter-spacing: -.04em; line-height: 1; }
+    .plan .price span { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .plan .quota { font-size: 14px; color: var(--muted); }
+    .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: #403a56; flex: 1; }
+    .plan li::before { content: "✓"; color: var(--indigo); font-weight: 800; margin-right: 7px; }
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .faq .card h3 { font-size: 15.5px; }
+    footer { background: var(--deep); color: #bdb6d6; padding: 36px 0; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .foot a { color: #e6e1fa; text-decoration: none; margin-left: 18px; }
+    .foot a:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .hero-grid, .steps { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .plans { grid-template-columns: 1fr 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 620px) {
+      .grid-3, .plans, .faq { grid-template-columns: 1fr; }
+      .hero { padding: 58px 0 78px; }
+      section { padding: 58px 0; }
+      .foot a { margin: 0 14px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="ReplyPilot AI home">
+        <img src="assets/logo.png" alt="ReplyPilot AI logo" />
+        <span>ReplyPilot AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#endpoints">Endpoints</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Start free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill"><span class="dot"></span> Live on RapidAPI · Powered by Google Gemini</div>
+          <h1>Customer messages in.<br />Structured answers out.</h1>
+          <p class="lead">Six focused JSON endpoints for support triage, reply drafting, lead extraction, rewriting, summaries and language detection. No prompt engineering or model hosting to maintain.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Start free on RapidAPI →</a>
+            <a class="btn btn-ghost" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/tutorials/build-ai-support-triage-in-10-minutes-with-replypilot-ai" target="_blank" rel="noopener">Read the tutorial</a>
+          </div>
+          <div class="hero-note">Free tier: 100 requests/month · Paid plans from $19/month · No LLM key needed</div>
+        </div>
+        <div class="code-card" aria-label="Example API request and response">
+          <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span> POST /api/v1/classify</div>
+          <pre><span class="tok-c">// Request</span>
+{
+  <span class="tok-k">"message"</span>: <span class="tok-s">"Our invoice #8821 shows two charges. Can you refund the duplicate? This is urgent."</span>
+}
+
+<span class="tok-c">// Response (real Gemini output)</span>
+{
+  <span class="tok-k">"success"</span>: true,
+  <span class="tok-k">"data"</span>: {
+    <span class="tok-k">"category"</span>: <span class="tok-s">"Billing"</span>,
+    <span class="tok-k">"subcategory"</span>: <span class="tok-s">"Duplicate charge"</span>,
+    <span class="tok-k">"confidence"</span>: 0.98,
+    <span class="tok-k">"tone"</span>: <span class="tok-s">"Urgent"</span>
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="endpoints">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What it does</div>
+          <h2>One API, six everyday support jobs</h2>
+          <p>Every endpoint takes the same small body, <code>{ "message": "..." }</code>, and returns validated JSON in a consistent envelope.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="icon">01</div><h3>Classify Enquiry</h3><p><code>/api/v1/classify</code> returns category, subcategory, confidence and tone so tickets can be routed and prioritized.</p></div>
+          <div class="card"><div class="icon">02</div><h3>Draft Reply</h3><p><code>/api/v1/draft-reply</code> writes a professional reply draft and never invents prices, discounts or policies.</p></div>
+          <div class="card"><div class="icon">03</div><h3>Rewrite Text</h3><p><code>/api/v1/rewrite</code> polishes unclear or casual text and lists the improvements it made.</p></div>
+          <div class="card"><div class="icon">04</div><h3>Extract Lead</h3><p><code>/api/v1/extract-lead</code> pulls name, email, phone, company and buying intent from enquiries, forms and DMs.</p></div>
+          <div class="card"><div class="icon">05</div><h3>Summarize Conversation</h3><p><code>/api/v1/summarize</code> condenses a thread into a short summary, key points and sentiment.</p></div>
+          <div class="card"><div class="icon">06</div><h3>Detect Language</h3><p><code>/api/v1/detect-language</code> returns language name, ISO code and confidence before a message reaches a queue.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Quick start</div>
+          <h2>From zero to first response in minutes</h2>
+          <p>Subscribe to the free BASIC plan on RapidAPI, copy your key, then call the gateway.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Get your RapidAPI key</h3>
+            <p>Open the listing, choose BASIC (free, 100 requests/month) and copy the <code>X-RapidAPI-Key</code> from the API console.</p>
+            <a class="btn btn-primary btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Choose a plan →</a>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Call any endpoint</h3>
+            <pre>curl -X POST "https://replypilot-ai.p.rapidapi.com/api/v1/extract-lead" \
+  -H "Content-Type: application/json" \
+  -H "X-RapidAPI-Key: YOUR_KEY" \
+  -H "X-RapidAPI-Host: replypilot-ai.p.rapidapi.com" \
+  -d '{"message":"Hi, I am Jonas Weber from Nordwind Logistics. Email jonas@nordwind.example."}'</pre>
+          </div>
+        </div>
+        <p style="margin:22px 0 0;color:var(--muted);font-size:14.5px;">Runnable examples: <a href="https://github.com/Luchenn1003/replypilot-ai/blob/main/examples/nodejs_quickstart.mjs">Node.js</a> · <a href="https://github.com/Luchenn1003/replypilot-ai/blob/main/examples/python_quickstart.py">Python</a> · <a href="https://github.com/Luchenn1003/replypilot-ai#readme">README</a></p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Pricing</div>
+          <h2>Simple monthly plans</h2>
+          <p>Start free, upgrade when you ship. Every endpoint counts as one request.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <div class="name">BASIC</div>
+            <div class="price">$0 <span>/ month</span></div>
+            <div class="quota">100 requests / month</div>
+            <ul><li>All six endpoints</li><li>Real Gemini output</li><li>Perfect for prototyping</li></ul>
+            <a class="btn btn-ghost btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Start free</a>
+          </div>
+          <div class="plan featured">
+            <div class="tag">POPULAR</div>
+            <div class="name">PRO</div>
+            <div class="price">$19 <span>/ month</span></div>
+            <div class="quota">500 requests / month</div>
+            <ul><li>All six endpoints</li><li>Production support triage</li><li>Cancel anytime</li></ul>
+            <a class="btn btn-primary btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Get PRO</a>
+          </div>
+          <div class="plan">
+            <div class="name">ULTRA</div>
+            <div class="price">$49 <span>/ month</span></div>
+            <div class="quota">2,000 requests / month</div>
+            <ul><li>All six endpoints</li><li>Growing support teams</li><li>Higher monthly volume</li></ul>
+            <a class="btn btn-ghost btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Get ULTRA</a>
+          </div>
+          <div class="plan">
+            <div class="name">MEGA</div>
+            <div class="price">$99 <span>/ month</span></div>
+            <div class="quota">10,000 requests / month</div>
+            <ul><li>All six endpoints</li><li>High-volume automation</li><li>Lowest cost per call</li></ul>
+            <a class="btn btn-ghost btn-sm" href="https://rapidapi.com/furceanulucian/api/replypilot-ai/pricing" target="_blank" rel="noopener">Get MEGA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions before you start?</h2>
+        </div>
+        <div class="faq">
+          <div class="card"><h3>Do I need my own LLM API key?</h3><p>No. ReplyPilot AI runs on Google Gemini behind the RapidAPI gateway and validates every response against the endpoint schema.</p></div>
+          <div class="card"><h3>What happens if the model is busy?</h3><p>The service retries once automatically. If it is still unavailable or the spend cap is reached, it returns HTTP 503 with a <code>Retry-After</code> header so you can back off cleanly.</p></div>
+          <div class="card"><h3>Is there a rate limit?</h3><p>Yes: 120 requests per minute per RapidAPI user. Exceeding it returns HTTP 429 with <code>Retry-After</code>.</p></div>
+          <div class="card"><h3>Can the draft reply invent prices or policies?</h3><p>No. The draft-reply prompt explicitly forbids making up prices, discounts, policies, dates or commitments and defers to a team follow-up when details are missing.</p></div>
+          <div class="card"><h3>Which languages are supported?</h3><p>The language detection endpoint identifies the language of any input, and replies are drafted in the customer's language.</p></div>
+          <div class="card"><h3>Where is the API documentation?</h3><p>Use the Docs and Endpoints tabs on the <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai" target="_blank" rel="noopener">RapidAPI listing</a>, or the <a href="https://github.com/Luchenn1003/replypilot-ai#readme">GitHub README</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 ReplyPilot AI</span>
+      <span>
+        <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai" target="_blank" rel="noopener">RapidAPI listing</a>
+        <a href="https://rapidapi.com/furceanulucian/api/replypilot-ai/tutorials/build-ai-support-triage-in-10-minutes-with-replypilot-ai" target="_blank" rel="noopener">Tutorial</a>
+        <a href="https://github.com/Luchenn1003/replypilot-ai" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
