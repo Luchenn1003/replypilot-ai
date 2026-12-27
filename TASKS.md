@@ -59,7 +59,7 @@ Updated: 2026-12-27
 ## Plans repair & LinkedIn (2026-12-27)
 - [x] Repair RapidAPI subscription plans: cancelled the owner's legacy `BASIC (Deprecated)` subscription via the public pricing page, re-subscribed to the current BASIC plan, and flagged PRO as **Recommended** in Studio -> Monetize -> Public Plans.
 - [x] Verified public Hub and pricing pages after reload: no `Deprecated` plan, no 500,000-request legacy quota; plans show Basic (100/mo), Pro (500/mo, Recommended), Ultra (2,000/mo), Mega (10,000/mo).
-- [ ] LinkedIn: owner approved the LinkedIn launch post; Cloudflare security verification blocked automated sign-in, waiting for owner to finish sign-in in desktop browser.
+- [ ] LinkedIn: owner approved the LinkedIn launch post. browse 0.5.2 installed and connected to Brave; Cloudflare check cleared, Google account `contbonepit@gmail.com` selected, but LinkedIn's reCAPTCHA expired/rejected automation. Owner needs to finish sign-in in the Brave tab (group `replypilot-launch`), then assistant posts and logs the post URL.
 
 ## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).

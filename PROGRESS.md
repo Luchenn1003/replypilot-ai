@@ -8,7 +8,8 @@
 - In Studio -> Hub Listing -> More -> Monetize -> Public Plans, opened PRO -> Edit and enabled **Recommended Plan**; saved via the dialog's Save Changes and verified after full reload (`checked=true`).
 - Verified public pricing page and Hub listing after reload: no `Deprecated` plan, no 500,000 quota; plans show Basic $0 (100/mo), Pro $19 (500/mo, Recommended ⭐️), Ultra $49 (2,000/mo), Mega $99 (10,000/mo). Hub listing now shows "Subscribed to BASIC" for the owner account.
 - RapidAPI Zendesk support form remains blocked by Cloudflare Turnstile, so no support ticket is needed for plans anymore.
-- LinkedIn: owner approved the LinkedIn launch post; the LinkedIn tab is still on Cloudflare "Performing security verification" / "Just a moment..." for automated browser access, so posting waits for the owner to complete sign-in.
+- LinkedIn: owner approved the LinkedIn launch post. The harness browser stayed blocked by Cloudflare; owner then installed `browse` (0.5.2) to drive their real Brave browser.
+- Browse setup: ran `irm https://opencode.ai/browse/install.ps1 | iex`; connected to `Brave on this computer` (`brave-this-computer`). Opened LinkedIn in Brave: cleared the Cloudflare "Verify you are human" checkbox, started Google sign-in with `contbonepit@gmail.com` (owner's Google account), then LinkedIn's reCAPTCHA image challenge rejected the automated answer ("noCAPTCHA user response code is missing or invalid") and the handoff timed out twice. LinkedIn sign-in still needs the owner to finish in the Brave tab (group `replypilot-launch`). No post has been published yet.
 
 ### Funnel, SEO and distribution prep
 - Published a static landing page on GitHub Pages from `main` / `/docs` (commit `2858c27`): https://luchenn1003.github.io/replypilot-ai/. Verified via browser: title, H1, logo loaded, pricing and CTAs render.
