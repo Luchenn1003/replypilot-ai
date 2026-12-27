@@ -122,6 +122,7 @@ Allowed places typically include r/SideProject (feedback tag) and r/webdev "Show
 
 ## 5. dev.to / Hashnode (cross-post, canonical to the guide)
 
+- **Published 2026-12-27 on dev.to:** https://dev.to/furceanu_lucian/how-to-add-ai-customer-support-triage-to-any-app-with-one-api-4l1b (tags api, ai, tutorial, python; canonical set to the guide; AI disclosure: Fully Autonomous).
 - **Title:** How to add AI customer support triage to any app with one API
 - **Canonical URL:** https://luchenn1003.github.io/replypilot-ai/guides/customer-support-triage-api.html
 - **Tags:** api, ai, tutorial, python (or javascript)

@@ -2,6 +2,12 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-019 - dev.to as alternative launch channel after LinkedIn sign-in failed
+- **Date:** 2026-12-27
+- **Context:** LinkedIn promotion required the owner's sign-in; Cloudflare and LinkedIn's reCAPTCHA blocked the automated browser, handoffs timed out, and the owner said LinkedIn did not work and asked for another way to promote. The owner then asked to customize the dev.to profile with the name `Luchenn1003`.
+- **Decision:** Use the owner's existing dev.to account (`@furceanu_lucian`) via `browse`. Complete the profile as the ReplyPilot AI brand (`Luchenn1003` name, logo avatar, `#4c1d95` brand color, landing-page website, product bio/skills/work) and publish the support-triage guide as a tutorial post with tags `api`, `ai`, `tutorial`, `python`, canonical URL pointing to the GitHub Pages guide, and AI disclosure `Fully Autonomous`.
+- **Consequences:** Live post at `https://dev.to/furceanu_lucian/how-to-add-ai-customer-support-triage-to-any-app-with-one-api-4l1b`, verified HTTP 200 with the correct canonical link and listed on the public profile (HTTP 200). The owner can edit or unpublish from the dev.to dashboard. Posting is honest about AI generation and makes only verified claims (endpoints, plans, free tier). LinkedIn remains paused.
+
 ## D-018 - Repair subscription plans via public cancel/re-subscribe and mark PRO Recommended
 - **Date:** 2026-12-27
 - **Context:** The public Hub and pricing page showed a legacy `BASIC (Deprecated)` free plan (500,000 requests/month) next to the four active plans, which confused buyers and undercut paid tiers. The legacy plan was the owner account's original subscription and could not be edited or removed from Studio Public Plans (no delete control, blank Private Plans view). RapidAPI's Zendesk support form was blocked by Cloudflare Turnstile in the automated browser.

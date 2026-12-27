@@ -9,6 +9,7 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 - SEO guide page "How to add AI customer support triage to any app with one API" (`docs/guides/customer-support-triage-api.html`).
 - `docs/LAUNCH_KIT.md` with ready-to-post, honest launch copy for owner-approved channels.
 - GitHub repository website and RapidAPI Hub website now point to the landing page.
+- dev.to distribution: customized profile (`https://dev.to/furceanu_lucian`, name `Luchenn1003`, logo avatar, brand color, bio, website, skills) and published the guide at `https://dev.to/furceanu_lucian/how-to-add-ai-customer-support-triage-to-any-app-with-one-api-4l1b` with canonical link to the GitHub Pages guide, tags `api`/`ai`/`tutorial`/`python`, and AI disclosure `Fully Autonomous`.
 
 ### Fixed
 - RapidAPI plans repaired: legacy `BASIC (Deprecated)` plan removed from the public Hub and pricing page by cancelling the owner's legacy subscription and re-subscribing to the current BASIC plan; PRO is now flagged **Recommended**.
