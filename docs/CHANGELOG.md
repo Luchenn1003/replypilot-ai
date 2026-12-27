@@ -19,7 +19,8 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 - `AIProviderError` in `app/providers/base.py`; `GET /health` now reports the active `provider`.
 - `.env.example`, `tests/test_gemini_provider.py` (14 tests; 44 tests total), `httpx==0.27.0` pinned in `requirements.txt`.
 - Launch assets: original brand logo (`assets/logo.png`), runnable Node.js and Python examples, and `docs/TUTORIAL_SUPPORT_TRIAGE.md`.
-- RapidAPI Hub listing polish: uploaded logo, long description, website link, published tutorial and Spotlight (duplicate tutorial removed).
+- RapidAPI Hub listing polish: uploaded logo, long description, website link, keyword-optimized Short Description, published tutorial and Spotlight (duplicate tutorial removed).
+- GitHub repository metadata (topics, description, Hub website link) and `v1.1.0` release.
 
 ### Changed
 - Deployed provider switched from `MockAIProvider` to `GeminiProvider`; the mock remains the fallback when no key is set or `AI_PROVIDER=mock`.

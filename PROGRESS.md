@@ -70,6 +70,8 @@
 - Added a Spotlight pointing to the published tutorial; public Hub page verified after reload showing logo, long description, "Powered by Google Gemini" docs, Spotlight, tutorial and plan cards (BASIC/PRO/ULTRA/MEGA plus legacy BASIC Deprecated).
 - Provider dashboard Users tab showed Paid Users (0), Free Users (1) (owner account); Analytics showed 8 API calls with 25% error rate for the last 7 days, from our own verification calls. Not customer traffic.
 - Re-checked repo working tree clean after push; 44 tests still passing.
+- Hub Short Description updated to "AI customer support & lead API: classify enquiries, draft replies, rewrite, extract leads, summarize and detect language." (121 chars, within the 128-char limit); first attempt at 153 chars was rejected/reverted, second saved and verified after reload.
+- GitHub repo metadata updated: description now notes Google Gemini/FastAPI/RapidAPI, website link points to `https://rapidapi.com/furceanulucian/api/replypilot-ai`, and topics are `api`, `artificial-intelligence`, `automation`, `customer-support`, `fastapi`, `gemini`, `lead-generation`, `llm`, `python`, `rapidapi`. Tagged `v1.1.0` and published GitHub release "v1.1.0 - Live Gemini provider and launch polish" at `/releases/tag/v1.1.0`.
 
 ### Metrics (real, not projections)
 - Paying subscribers known to this session: 0. Hub ratings: none.

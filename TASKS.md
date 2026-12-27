@@ -43,6 +43,8 @@ Updated: 2026-12-27
 - [x] Add runnable quick-start examples (`examples/nodejs_quickstart.mjs`, `examples/python_quickstart.py`) and a tutorial document (`docs/TUTORIAL_SUPPORT_TRIAGE.md`); commit `ddc2d87`.
 - [x] Publish the tutorial on the Hub Tutorials tab; removed the duplicate row created by the editor ("Successfully deleted tutorial"), leaving one published tutorial.
 - [x] Add a Spotlight linking the published tutorial; public page shows logo, long description, tutorial and spotlight with live Gemini wording.
+- [x] Optimize Hub Short Description (121 chars) to include "customer support & lead API" keywords; saved and verified persisted.
+- [x] GitHub repository polish: description mentions Gemini/RapidAPI, website link points to the Hub listing, 10 topics added (api, artificial-intelligence, automation, customer-support, fastapi, gemini, lead-generation, llm, python, rapidapi), and release `v1.1.0` published from tag `v1.1.0`.
 
 ## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
