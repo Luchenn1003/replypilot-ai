@@ -7,12 +7,14 @@ import os
 import secrets
 from typing import Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .middleware.rate_limit import RateLimiter
-from .providers.base import AIProvider
+from .providers.base import AIProvider, AIProviderError
+from .providers.gemini import GeminiProvider
 from .providers.mock import MockAIProvider
 
 app = FastAPI(
@@ -41,10 +43,60 @@ async def rate_limit_middleware(request, call_next):
     return await rate_limiter.middleware(request, call_next)
 
 
-# AI provider. The mock provider returns deterministic sample data and is the
-# default until the owner approves an LLM budget/API key and a real provider
-# implementation is wired in.
-ai_provider: AIProvider = MockAIProvider()
+def _env(name: str) -> str:
+    return os.environ.get(name, "").strip()
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = _env(name)
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _build_provider() -> AIProvider:
+    """Choose the AI provider from environment variables.
+
+    * `AI_PROVIDER=mock` forces deterministic sample data.
+    * `AI_PROVIDER=gemini`, or a non-empty `GEMINI_API_KEY`, uses Gemini.
+    * Otherwise the mock provider is used so local dev/tests need no key.
+    """
+    choice = _env("AI_PROVIDER").lower()
+    if choice == "mock":
+        return MockAIProvider()
+    gemini_key = _env("GEMINI_API_KEY")
+    if choice in ("", "gemini") and gemini_key:
+        return GeminiProvider(
+            api_key=gemini_key,
+            model=_env("GEMINI_MODEL") or "gemini-flash-lite-latest",
+            enabled=_env("AI_ENABLED").lower() not in ("0", "false", "no", "off"),
+            timeout=_env_float("GEMINI_TIMEOUT_SECONDS", 25.0),
+            monthly_budget_usd=_env_float("AI_MONTHLY_BUDGET_USD", 1.00),
+            input_cost_per_1m=_env_float("GEMINI_INPUT_COST_PER_1M", 0.0),
+            output_cost_per_1m=_env_float("GEMINI_OUTPUT_COST_PER_1M", 0.0),
+        )
+    return MockAIProvider()
+
+
+# AI provider. Gemini is enabled only when GEMINI_API_KEY is configured;
+# otherwise the mock provider returns deterministic sample data.
+ai_provider: AIProvider = _build_provider()
+
+
+@app.exception_handler(AIProviderError)
+async def ai_provider_error_handler(request: Request, exc: AIProviderError):
+    """Expose provider failures as clean JSON errors (never 500 tracebacks)."""
+    headers = {}
+    if exc.retry_after:
+        headers["Retry-After"] = str(exc.retry_after)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail},
+        headers=headers,
+    )
 
 
 class MessageRequest(BaseModel):
@@ -59,10 +111,6 @@ class MessageRequest(BaseModel):
 class MessageResponse(BaseModel):
     success: bool
     data: dict
-
-
-def _env(name: str) -> str:
-    return os.environ.get(name, "").strip()
 
 
 def _safe_equals(provided: str, expected: str) -> bool:
@@ -151,7 +199,11 @@ async def detect_language(req: MessageRequest, key: str = Depends(require_api_ke
 
 @app.get("/health", summary="Health Check")
 async def health_check():
-    return {"status": "healthy", "service": "ReplyPilot AI"}
+    return {
+        "status": "healthy",
+        "service": "ReplyPilot AI",
+        "provider": getattr(ai_provider, "name", "unknown"),
+    }
 
 
 @app.get("/", summary="API Root")

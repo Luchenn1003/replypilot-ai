@@ -2,6 +2,8 @@
 from .base import AIProvider
 
 class MockAIProvider(AIProvider):
+    name = "mock"
+
     async def classify_enquiry(self, message: str) -> dict:
         return {
             "category": "General Inquiry",
