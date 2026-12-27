@@ -46,6 +46,15 @@ Updated: 2026-12-27
 - [x] Optimize Hub Short Description (121 chars) to include "customer support & lead API" keywords; saved and verified persisted.
 - [x] GitHub repository polish: description mentions Gemini/RapidAPI, website link points to the Hub listing, 10 topics added (api, artificial-intelligence, automation, customer-support, fastapi, gemini, lead-generation, llm, python, rapidapi), and release `v1.1.0` published from tag `v1.1.0`.
 
+## Funnel & distribution prep (done 2026-12-27)
+- [x] Publish a static landing page on GitHub Pages (`docs/index.html`, source `main` / `/docs`): https://luchenn1003.github.io/replypilot-ai/ - verified HTTP 200 with working CTAs, logo and pricing.
+- [x] Add `docs/robots.txt`, `docs/sitemap.xml`, canonical/Open Graph/Twitter tags and `SoftwareApplication` JSON-LD.
+- [x] Add SEO guide page `docs/guides/customer-support-triage-api.html` (HTTP 200) and link it from the landing page footer.
+- [x] Point GitHub repository website and RapidAPI Hub website field to the landing page (both saved and verified after reload).
+- [x] Write `docs/LAUNCH_KIT.md` with honest, platform-ready copy and a per-platform approval checklist.
+- [ ] Owner approval + posting from owner accounts on chosen channels (LinkedIn, X, HN, Reddit, dev.to/Hashnode, Indie Hackers, Product Hunt) - drafts ready in `docs/LAUNCH_KIT.md`.
+- [ ] Register landing page + sitemap in Google Search Console / Bing Webmaster Tools (owner account).
+
 ## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
 - [ ] Remove or hide the legacy `BASIC (Deprecated)` plan on the Hub page (needs RapidAPI support; current public plans are BASIC free, PRO $19, ULTRA $49, MEGA $99).

@@ -40,7 +40,8 @@ Client -> RapidAPI gateway -> Railway (FastAPI, Docker) -> AIProvider
 - **Duplicate project:** Railway project `agile-rebirth` also ran service `replypilot-ai` from the same repository with the same variables but no public domain. It is scheduled for permanent deletion (48-hour Railway grace period started 2026-12-27).
 - **Marketplace:** RapidAPI API `replypilot-ai` (provider `12552347`), gateway `https://replypilot-ai.p.rapidapi.com`.
 - **Source:** this repository; pushes to `main` auto-deploy on Railway (`diligent-prosperity` serves production).
-- **Listing assets:** logo, long description, website link, a published tutorial on the Hub Tutorials tab and a Spotlight are live on the RapidAPI Hub page.
+- **Listing assets:** logo, long description, website link (to the landing page), a published tutorial on the Hub Tutorials tab and a Spotlight are live on the RapidAPI Hub page.
+- **Landing page (GitHub Pages from `docs/`):** https://luchenn1003.github.io/replypilot-ai/ with an SEO guide at https://luchenn1003.github.io/replypilot-ai/guides/customer-support-triage-api.html. Distribution drafts live in [docs/LAUNCH_KIT.md](docs/LAUNCH_KIT.md).
 
 ## Authentication
 

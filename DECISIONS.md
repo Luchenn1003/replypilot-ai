@@ -2,6 +2,12 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-017 - Owned landing page and launch kit as the conversion funnel
+- **Date:** 2026-12-27
+- **Context:** The product is live with real Gemini output and paid plans, but revenue is 0 and there is no owned web presence beyond GitHub and the RapidAPI listing. The owner asked to move from finishing the product to making money.
+- **Decision:** Host a static, dependency-free landing page on GitHub Pages from `docs/` in the existing repo (`https://luchenn1003.github.io/replypilot-ai/`) with an SEO guide page, `robots.txt`, `sitemap.xml`, structured data and CTAs to RapidAPI pricing. Point both the GitHub repo website and the RapidAPI Hub website to the landing page. Prepare distribution copy in `docs/LAUNCH_KIT.md` but do not post on any third-party platform without explicit per-platform owner approval.
+- **Consequences:** We now have an owned funnel and SEO surface at zero cost, committed to the same repo (no new hosting provider or secrets). GitHub Pages builds on push to `main`. Traffic and revenue still depend on distribution; posts must be made from the owner's accounts after approval, and all claims in the kit are limited to verified facts (no invented users, revenue or reviews).
+
 ## D-016 - Hub listing polish and owned-channel launch assets
 - **Date:** 2026-12-27
 - **Context:** The API was technically live with real AI, but the RapidAPI listing lacked a logo, long description, website link, tutorial and spotlight, which weakens click-through and trust. The owner asked the assistant to continue the launch autonomously.

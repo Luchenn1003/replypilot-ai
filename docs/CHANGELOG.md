@@ -4,6 +4,12 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 
 ## [Unreleased]
 
+### Added
+- Static landing page on GitHub Pages (`docs/index.html`, live at https://luchenn1003.github.io/replypilot-ai/) with endpoint overview, quick-start curl, pricing, FAQ and CTAs to RapidAPI; `robots.txt`, `sitemap.xml`, canonical/Open Graph tags and `SoftwareApplication` JSON-LD.
+- SEO guide page "How to add AI customer support triage to any app with one API" (`docs/guides/customer-support-triage-api.html`).
+- `docs/LAUNCH_KIT.md` with ready-to-post, honest launch copy for owner-approved channels.
+- GitHub repository website and RapidAPI Hub website now point to the landing page.
+
 ### Planned
 - Remove/hide the legacy `BASIC (Deprecated)` plan on the RapidAPI listing (needs RapidAPI support).
 - Response caching for identical requests; per-endpoint evaluation set with realistic messages.

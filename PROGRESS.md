@@ -2,6 +2,12 @@
 
 ## 2026-12-27
 
+### Funnel, SEO and distribution prep
+- Published a static landing page on GitHub Pages from `main` / `/docs` (commit `2858c27`): https://luchenn1003.github.io/replypilot-ai/. Verified via browser: title, H1, logo loaded, pricing and CTAs render.
+- Added `robots.txt`, `sitemap.xml`, canonical + Open Graph/Twitter tags and `SoftwareApplication` JSON-LD (commit `455729c`). Added guide page `docs/guides/customer-support-triage-api.html` linking to the RapidAPI listing and tutorial. All four URLs returned HTTP 200.
+- Pointed GitHub repository website to https://luchenn1003.github.io/replypilot-ai/ (description and 10 topics unchanged; verified after reload). Pointed RapidAPI Hub website field to the same landing page in Studio -> Hub Listing -> General (persisted after reload; public Hub page now links to the landing page).
+- Wrote `docs/LAUNCH_KIT.md`: platform-specific launch drafts (LinkedIn, X, Show HN, Reddit with rule caveats, dev.to/Hashnode, Indie Hackers, Product Hunt, warm outreach) plus measurement steps. No third-party posting done yet - needs owner approval per platform.
+
 ### RapidAPI Studio - plans
 - Edited four plans in Studio (Provider Dashboard monetization is deprecated):
   - BASIC: $0.00/month, 100 requests/month (default was 500,000/month).
