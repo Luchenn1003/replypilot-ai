@@ -53,7 +53,8 @@ Updated: 2026-12-27
 - [x] Point GitHub repository website and RapidAPI Hub website field to the landing page (both saved and verified after reload).
 - [x] Write `docs/LAUNCH_KIT.md` with honest, platform-ready copy and a per-platform approval checklist.
 - [ ] Owner approval + posting from owner accounts on chosen channels (LinkedIn, X, HN, Reddit, dev.to/Hashnode, Indie Hackers, Product Hunt) - drafts ready in `docs/LAUNCH_KIT.md`.
-- [ ] Register landing page + sitemap in Google Search Console / Bing Webmaster Tools (owner account).
+- [x] Verified ownership of `https://luchenn1003.github.io/replypilot-ai/` in Google Search Console (HTML meta tag in `docs/index.html`) and requested indexing for the landing page and the SEO guide; sitemap `sitemap.xml` submitted (status pending re-fetch at first check).
+- [ ] Register in Bing Webmaster Tools (optional; can import from Google Search Console).
 
 ## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
