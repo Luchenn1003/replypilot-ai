@@ -2,6 +2,12 @@
 
 Short architecture/operations decision records. Newest first.
 
+## D-014 - Live AI provider: Google Gemini free tier with spend cap and mock fallback
+- **Date:** 2026-12-27
+- **Context:** Owner confirmed using a real LLM and asked to launch and monetize; paid plans were live while the API still returned static mock data. The owner had no existing LLM key configured. A Google AI Studio free-tier key was created in the owner's logged-in browser and stored only in Railway variables (`diligent-prosperity`).
+- **Decision:** Implement `GeminiProvider` (`app/providers/gemini.py`, model `gemini-flash-lite-latest`) with per-endpoint JSON schemas, Pydantic output validation, prompt-injection guard, one retry on transient errors, timeout and a monthly budget circuit breaker (`AI_MONTHLY_BUDGET_USD`, default $1.00). Select it automatically when `GEMINI_API_KEY` is present; fall back to `MockAIProvider` when no key exists or `AI_PROVIDER=mock`. `AI_ENABLED=false` is the kill switch. Use 503 + `Retry-After` for transient/disabled/budget states and 502 for provider/auth/schema failures.
+- **Consequences:** The live API now returns real LLM output on all six endpoints. Cost is $0 on the free tier; free-tier quotas may cause occasional 503s under heavy load. Cost rates default to 0 for the free tier, so the dollar cap only becomes an effective spend limit once paid-tier rates and billing are configured. The stub `OpenAIProvider` stays in the repo but is not wired.
+
 ## D-013 - Production domain belongs to Railway project `diligent-prosperity`
 - **Date:** 2026-12-27
 - **Context:** After deploying commit `446680d`, the public URL `https://replypilot-ai-production.up.railway.app` returned 503 "API authentication is not configured" even though the `agile-rebirth` container had the environment variables. Railway Settings -> Networking showed `agile-rebirth` has no public domain; the domain is attached to the service `replypilot-ai` in a second project, `diligent-prosperity`, which also auto-deploys from `main` and lacked the variables.

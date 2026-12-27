@@ -15,14 +15,16 @@ Status date: 2026-12-27.
 - Tests (29) and documentation set.
 - Request body example + schema on every RapidAPI endpoint.
 
-## Phase 2 - Real AI provider (next; requires owner approval)
-1. Owner decides on LLM vendor, monthly spend cap and whether to enable paid plans during or after beta.
-2. Implement `OpenAIProvider` (or another vendor) with: per-endpoint prompts, JSON/structured output validation, timeout and retry policy, token accounting, cost logging, and a kill switch via env var.
-3. Add a spend circuit breaker (e.g., max monthly tokens) and response caching for identical inputs.
-4. Build a small evaluation set per endpoint (10-20 realistic messages each) and assert schema + key fields.
-5. Verify end-to-end through the RapidAPI gateway with a real subscriber key; update Hub README to remove the mock disclaimer once live.
+## Phase 2 - Real AI provider (done, 2026-12-27)
+1. [x] Owner approved using Google AI Studio's free-tier Gemini API key with a monthly spend cap (default $1.00).
+2. [x] `GeminiProvider` implemented: per-endpoint system prompts with prompt-injection guard, JSON response schema, Pydantic output validation, timeout + one retry on transient errors, token/cost accounting, `AI_PROVIDER=mock` and `AI_ENABLED=false` switches.
+3. [x] Monthly spend circuit breaker (`AI_MONTHLY_BUDGET_USD`); cost rates default to 0 because the key is on the free tier (set paid rates if billing is enabled). Not yet done: response caching for identical inputs.
+4. [x] Provider tests (`tests/test_gemini_provider.py`, 14 tests) covering schema, retries, error mapping, budget cap and selection; live smoke test of all six endpoints against Gemini before deploy.
+5. [x] Verified end-to-end through the RapidAPI gateway after deploy (`4c71f15`): Hub README updated to remove the mock disclaimer (Docs tab publish pending).
 
-## Phase 3 - Distribution and conversion
+Remaining follow-up: publish the updated README and remove the mock-provider wording from the RapidAPI Docs tab.
+
+## Phase 3 - Distribution and conversion (next)
 - Add a logo and a spotlight/overview page to the Hub listing.
 - Publish 2-3 short tutorials (support-triage, lead-qualification, reply drafting) on the Hub Tutorials tab.
 - Monitor RapidAPI Analytics (subscriptions, requests, errors) weekly; no fabricated metrics.

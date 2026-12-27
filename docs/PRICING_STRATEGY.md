@@ -16,7 +16,7 @@ A legacy `BASIC (Deprecated)` free plan from RapidAPI's default setup is still v
 - **Freemium with a capped free tier.** 100 requests/month is enough to integrate and validate, not enough to run a production support desk. Before this change the free plan carried the default 500,000 request allowance, which would have cannibalized paid tiers.
 - **Volume discount as the upgrade driver.** Effective price per 1,000 requests falls from $38 (PRO) to $24.50 (ULTRA) to $9.90 (MEGA), so heavier users are rewarded for upgrading rather than leaving.
 - **Price anchoring.** MEGA at $99 sits above ULTRA at $49 and PRO at $19; PRO looks accessible while ULTRA/MEGA capture the value of volume.
-- **Marginal cost is near zero today** (mock provider) and still small with a real LLM (see `COST_ANALYSIS.md`), so gross margins stay high at every tier after RapidAPI's platform fee.
+- **Marginal cost is near zero today** (Gemini free tier, with a $1/month spend circuit breaker) and still small on paid LLM pricing (see `COST_ANALYSIS.md`), so gross margins stay high at every tier after RapidAPI's platform fee.
 
 ## Positioning against alternatives
 
@@ -24,10 +24,11 @@ A legacy `BASIC (Deprecated)` free plan from RapidAPI's default setup is still v
 - **Helpdesk AI suites (Zendesk/Intercom/Freshdesk AI add-ons):** higher price, tied to one helpdesk; ReplyPilot is API-first and channel-agnostic.
 - **Other RapidAPI AI wrapper APIs:** often per-call or per-word pricing with inconsistent JSON; ReplyPilot's predictable monthly quota and uniform `{success, data}` envelope is easy to budget.
 
-## Guardrails before real AI is enabled
+## Guardrails with the live AI provider
 
-- Until `OpenAIProvider` is implemented and approved, represent the product honestly (README and docs state mock data; consider marking the listing as beta).
-- With a real model, estimate LLM cost per request (~$0.0001-$0.0005 at small-model prices, see `COST_ANALYSIS.md`); even 10,000 MEGA requests should stay well under $5 in model cost.
+- Live provider: Google Gemini `gemini-flash-lite-latest` on the free tier; README/docs describe it honestly and the Hub Docs tab README needs the same update.
+- Paid-tier LLM cost per request is roughly $0.0001-$0.0005 at small-model prices (see `COST_ANALYSIS.md`); even 10,000 MEGA requests should stay well under $5 in model cost.
+- Free-tier quota is the main near-term constraint: heavy shared usage can hit Google's per-minute/day limits, surfaced as `503` with `Retry-After`. If paying traffic grows, enable Google billing and set `GEMINI_INPUT_COST_PER_1M`/`GEMINI_OUTPUT_COST_PER_1M` so the monthly budget cap is enforced in dollars.
 - If heavy users concentrate on the most verbose endpoint (`draft-reply`), revisit quota or add per-endpoint limits/overage rather than raising headline prices.
 
 ## Future levers

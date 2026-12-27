@@ -25,11 +25,20 @@ Updated: 2026-12-27
 - [x] Confirm RapidAPI Hub health check status: SUCCESS after env fix (path `health` under Base URL `https://replypilot-ai-production.up.railway.app/`, checked 2026-12-27 4:10 PM).
 - [x] Confirm public Hub page shows documentation and README tables ("Documentation is not set" warning gone).
 
-## Next (owner decisions or follow-up)
-- [ ] Remove or disconnect the duplicate Railway project `agile-rebirth` (or the duplicate service) so only `diligent-prosperity` deploys; confirm with owner before deleting.
-- [ ] **Owner decision:** approve real LLM provider budget/key, or mark the RapidAPI listing as beta/demo until then.
-- [ ] Implement `OpenAIProvider` (or chosen vendor) with prompts, JSON validation, spend cap and kill switch.
-- [ ] Add per-endpoint evaluation tests for real outputs.
+## Real AI provider (done 2026-12-27)
+- [x] Owner confirmed using a real LLM; Google AI Studio free-tier key created in owner's browser.
+- [x] Implement `GeminiProvider` with per-endpoint prompts, JSON schemas, Pydantic validation, prompt-injection guard, timeout, one retry and token/cost accounting.
+- [x] Add runtime provider selection (`GEMINI_API_KEY`, `AI_PROVIDER`, `GEMINI_MODEL`, `AI_ENABLED`) and monthly budget circuit breaker (`AI_MONTHLY_BUDGET_USD=1.00`).
+- [x] Map provider errors to clean JSON 503 (+`Retry-After`) / 502 responses; `/health` reports active provider.
+- [x] Add `tests/test_gemini_provider.py` (14 tests) and `.env.example`; 44 tests passing.
+- [x] Smoke-test all six endpoints against Gemini locally before deploy.
+- [x] Set Railway variables in `diligent-prosperity` (`GEMINI_API_KEY`, `AI_PROVIDER=gemini`, `GEMINI_MODEL`, `AI_MONTHLY_BUDGET_USD`, cost rates) and push commit `4c71f15`.
+- [x] Verify live `/health` shows `provider: gemini`; direct `X-API-Key` calls all six endpoints return real Gemini JSON; gateway calls (`classify`, `extract-lead`, `draft-reply`) return 200 with real Gemini JSON.
+- [x] Initiate deletion of duplicate Railway project `agile-rebirth` (48-hour grace period).
+
+## Next
+- [ ] Update RapidAPI Hub Docs tab README (replace mock-provider wording with live Gemini description) and re-check Hub page.
+- [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).
 - [ ] Upload logo and add spotlight/tutorial content on the Hub listing.
 - [ ] Review the legacy `BASIC (Deprecated)` plan with RapidAPI support if it confuses buyers.
 - [ ] Dependency refresh + vulnerability scan.

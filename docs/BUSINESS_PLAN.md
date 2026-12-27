@@ -40,7 +40,7 @@ RapidAPI handles billing, VAT/sales tax, subscription management and payouts (Pa
 ## Key risks and mitigations
 | Risk | Mitigation |
 |---|---|
-| Selling mock data as AI would mislead buyers and damage reputation | Current docs disclose mock provider; real LLM activation is Phase 2 and requires owner approval before promoting paid tiers |
+| AI quality or provider outage damages reputation | Live Gemini provider (free tier) with schema validation, retries and clean 502/503 errors; mock fallback only when no key is configured; Hub README will be updated to describe the live provider |
 | LLM cost blowout | Spend cap, per-plan quotas, caching, small models, kill switch |
 | RapidAPI dependency (fees, policy) | Keep API deployable on Railway independently; direct `X-API-Key` path allows moving to direct billing later |
 | Commodity competition (many AI wrapper APIs) | Bundle depth (6 endpoints), consistent schema, documentation, support via Hub |
@@ -48,5 +48,6 @@ RapidAPI handles billing, VAT/sales tax, subscription management and payouts (Pa
 
 ## Milestones
 - **Done:** live public API with priced plans and working gateway auth.
-- **Next 30 days:** approve and ship real AI provider, mark listing beta/update docs, add logo + spotlight, publish first tutorial.
+- **Done (2026-12-27):** real AI provider shipped (Gemini `gemini-flash-lite-latest`, free tier, $1/month spend cap).
+- **Next 30 days:** update the Hub Docs tab README (remove mock wording), add logo + spotlight, publish first tutorial, collect first subscriber feedback.
 - **Next 90 days:** first paying subscribers (target qualitative: validate willingness to pay; no fabricated targets), tune quotas from real usage, decide on annual/usage-based options.

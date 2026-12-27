@@ -2,17 +2,24 @@
 
 > All figures are estimates/assumptions, not invoices. Verify actual charges in Railway and RapidAPI dashboards.
 
-## Current run-rate (mock provider)
+## Current run-rate (Gemini free tier)
 
 | Item | Cost today | Notes |
 |---|---|---|
 | RapidAPI subscription | $0 | Provider account; payout method configured via PayPal |
-| Railway hosting | Usage-based; trial credit active (dashboard showed "$4.97 left / 28 days" on 2026-12-27) | Two small FastAPI services currently run the same repo in separate projects (`diligent-prosperity` serves production; `agile-rebirth` is a duplicate to remove), single replica each, EU West. Railway Hobby is commonly $5/month including usage credit; confirm current plan pricing |
-| LLM provider | $0 | `MockAIProvider` makes no external calls |
+| Railway hosting | Usage-based; trial credit active (dashboard showed "$4.97 left / 28 days" on 2026-12-27) | One production FastAPI service (`diligent-prosperity`, single replica, EU West); the duplicate project `agile-rebirth` is scheduled for deletion. Railway Hobby is commonly $5/month including usage credit; confirm current plan pricing |
+| LLM provider | $0 | Google AI Studio free-tier key, model `gemini-flash-lite-latest`, no billing enabled on the Google Cloud project. Free tier has per-minute and per-day request quotas; exceeding them returns provider 429/503, which the API surfaces as `503` with `Retry-After: 5` |
 | Domain/SSL | $0 | RapidAPI gateway domain + Railway-provided HTTPS |
 | Payment fees | Only when paid subscriptions exist | RapidAPI handles billing and pays out; platform fee applies to paid plans (historically 20%; verify current terms) |
 
-## Estimated cost per request once a real LLM is enabled
+## Cost controls now in code
+- `AI_MONTHLY_BUDGET_USD` (default $1.00): estimated spend circuit breaker per process; requests over cap return `503` before any provider call.
+- `AI_ENABLED=false`: kill switch returning `503` without removing the key.
+- `GEMINI_TIMEOUT_SECONDS` (default 25) and one retry only on transient errors (429/5xx/network).
+- `GEMINI_INPUT_COST_PER_1M` / `GEMINI_OUTPUT_COST_PER_1M` default to 0 because the key is on the free tier. If Google billing is enabled later, set current paid rates so the budget cap becomes an effective dollar limit.
+- Input capped at 5,000 characters; output token caps per endpoint (120-700 tokens); Pydantic output validation.
+
+## Estimated cost per request if a paid LLM tier is enabled
 
 Assumptions (illustrative, small-model class):
 - Input: ~300 tokens per request (system prompt + message + wrapper), output: ~150 tokens.
@@ -37,11 +44,10 @@ With a larger model (e.g. $2.50/1M input, $10/1M output), the same request costs
 
 Even at 10x the assumed model price, MEGA's model cost is ~$13.50, leaving healthy margin; fixed Railway cost (~$5-10/month) is covered by a single PRO or ULTRA subscriber.
 
-## Cost controls to implement with the real provider
-- Per-request max input (already enforced: 5000 chars) and `max_tokens` caps per endpoint.
-- Monthly token/spend circuit breaker with alerting.
+## Further cost controls (future)
 - Cache identical requests for a short TTL to avoid paying twice for retries.
-- Use the smallest model that passes the evaluation set per endpoint.
+- Alerting when the budget cap is hit; the breaker is per process and resets on deploy.
+- Re-run the evaluation set before changing models; keep the smallest model that passes.
 - Monitor Railway usage after launch (egress/requests included in the RapidAPI plans provision bandwidth quotas).
 
 ## Bandwidth

@@ -4,7 +4,7 @@ Base URL (RapidAPI gateway): `https://replypilot-ai.p.rapidapi.com`
 
 All business endpoints are `POST` with `Content-Type: application/json`.
 
-> **Current provider:** `MockAIProvider`. Responses are valid and follow the schemas below, but the values are fixed sample data until a real LLM provider is approved and enabled.
+> **Current provider:** `GeminiProvider` (`gemini-flash-lite-latest`, Google AI Studio free tier) — live since commit `4c71f15` (2026-12-27). Output is real LLM-generated JSON validated against each endpoint's schema. If the server has no `GEMINI_API_KEY` or `AI_PROVIDER=mock`, it falls back to `MockAIProvider` (fixed sample data). Examples below come from the mock provider for illustration; live values vary with the input.
 
 ## Authentication
 
@@ -76,13 +76,13 @@ Rewrites text for clarity and professionalism.
 { "success": true, "data": { "language": "English", "confidence": 0.99, "iso_code": "en" } }
 ```
 
-Note on the mock: `extract-lead` always returns the sample lead shown above, and `detect-language` always returns English. `rewrite` does echo the real `len(message)` as `original_length`.
+Live provider notes: `extract-lead` returns empty strings for fields not present in the message and never invents contact data; `draft-reply` is instructed not to invent prices, discounts, policies or commitments and to defer to a team follow-up when specifics are missing; `rewrite` reports the real `original_length` and `revised_length` (characters); `detect-language` returns the language name, a confidence 0-1 and a lowercase ISO code. With `MockAIProvider`, `extract-lead` always returns the sample lead shown above and `detect-language` always returns English.
 
 ## Utility endpoints (no auth)
 
 | Method | Path | Response |
 |---|---|---|
-| GET | `/health` | `{ "status": "healthy", "service": "ReplyPilot AI" }` |
+| GET | `/health` | `{ "status": "healthy", "service": "ReplyPilot AI", "provider": "gemini" }` (provider is `mock` when no key is configured) |
 | GET | `/` | `{ "message": "ReplyPilot AI API", "version": "1.0.0", "docs": "/docs" }` |
 | GET | `/docs` | Interactive Swagger UI |
 | GET | `/openapi.json` | OpenAPI schema |
@@ -95,6 +95,8 @@ Note on the mock: `extract-lead` always returns the sample lead shown above, and
 | 422 | Validation error (missing, empty, too long, wrong type, extra fields) | FastAPI validation detail array |
 | 429 | More than 120 requests in 60 seconds for the same client | `{ "detail": "Rate limit exceeded. Please retry shortly." }` + `Retry-After: 60` |
 | 503 | Server has neither `RAPIDAPI_PROXY_SECRET` nor `APP_API_KEY` configured | `{ "detail": "API authentication is not configured on the server." }` |
+| 503 | AI provider temporarily unavailable (quota/transient errors after one retry), disabled (`AI_ENABLED=false`) or monthly budget reached | `{ "detail": "AI provider is temporarily unavailable. Please retry shortly." }` (or budget/disabled detail) with `Retry-After: 5` where applicable |
+| 502 | AI provider rejected the request (bad key, non-retryable error) or returned output that failed schema validation | `{ "detail": "AI provider failed to process the request." }` or `{ "detail": "AI provider returned an invalid response." }` |
 | 403 | Returned by RapidAPI itself when the caller's key is not subscribed to the API | RapidAPI error message |
 
 ## Rate limiting

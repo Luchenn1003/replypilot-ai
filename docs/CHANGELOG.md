@@ -5,8 +5,24 @@ All notable changes to ReplyPilot AI. Format follows Keep a Changelog; dates are
 ## [Unreleased]
 
 ### Planned
-- Real LLM provider wiring (`OpenAIProvider`) with owner-approved key and spend cap.
-- Per-endpoint evaluation set and output-quality tests.
+- Publish the updated README on the RapidAPI Hub Docs tab (remove mock-provider wording).
+- Response caching for identical requests; per-endpoint evaluation set with realistic messages.
+
+## [1.1.0] - 2026-12-27
+
+### Added
+- `GeminiProvider` (`app/providers/gemini.py`): live LLM provider using a Google AI Studio free-tier key, model `gemini-flash-lite-latest`.
+- Per-endpoint system prompts with a prompt-injection guard and JSON response schemas; every output is validated with Pydantic before returning.
+- Runtime provider selection via environment: `GEMINI_API_KEY`, `AI_PROVIDER` (`gemini` or `mock`), `GEMINI_MODEL`, `AI_ENABLED` kill switch, `GEMINI_TIMEOUT_SECONDS`.
+- Monthly spend circuit breaker (`AI_MONTHLY_BUDGET_USD`, default $1.00) and optional per-1M-token cost rates.
+- Clean provider error mapping: `503` with `Retry-After` for transient, disabled or over-budget cases; `502` for provider auth or invalid output; one retry on transient failures.
+- `AIProviderError` in `app/providers/base.py`; `GET /health` now reports the active `provider`.
+- `.env.example`, `tests/test_gemini_provider.py` (14 tests; 44 tests total), `httpx==0.27.0` pinned in `requirements.txt`.
+
+### Changed
+- Deployed provider switched from `MockAIProvider` to `GeminiProvider`; the mock remains the fallback when no key is set or `AI_PROVIDER=mock`.
+- `draft-reply` prompt forbids inventing prices, discounts, policies, dates, order statuses or commitments.
+- Duplicate Railway project `agile-rebirth` (no public domain) scheduled for deletion after owner confirmation.
 
 ## [1.0.0] - 2026-12-27
 

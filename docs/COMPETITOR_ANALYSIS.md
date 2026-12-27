@@ -17,10 +17,10 @@
 - **Developer experience:** OpenAPI docs at `/docs`, RapidAPI console with realistic examples, documented error codes.
 
 ## Honest assessment of current weaknesses
-1. **Provider is mock today.** Until a real model is wired in, quality does not compete with any real AI provider. This is the single biggest gap and is tracked in `ROADMAP.md` Phase 2.
+1. **Single small-model provider.** Live since 2026-12-27 on Gemini `gemini-flash-lite-latest` (free tier). Quality is real but tuned for cost/latency over maximum reasoning depth, and it depends on Google's free-tier quotas; larger-model option or failover is not implemented yet.
 2. **No brand or reviews yet.** New listing on RapidAPI with no ratings, no logo, no tutorials.
 3. **Single provider, no differentiation in model quality.** Differentiation must come from workflow fit, reliability and price, not model access.
-4. **English-centric examples.** Language detection covers any input text in principle, but real multilingual quality is unproven until a real provider runs.
+4. **English-centric examples and limited evaluation.** The provider handles multilingual input (e.g. a French message is detected as French and the model is instructed to reply in the message's language), but there is no per-language evaluation suite yet.
 
 ## What to watch
 - Comparable customer-comms API listings on RapidAPI (pricing per call vs subscription, included quotas, response schemas).
