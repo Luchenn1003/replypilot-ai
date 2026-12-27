@@ -109,6 +109,18 @@ python -m pytest -q
 
 PRO is marked **Recommended** on the Hub. The original legacy free plan was cancelled from the owner account and is no longer shown. Pricing rationale: [docs/PRICING_STRATEGY.md](docs/PRICING_STRATEGY.md).
 
+## GitHub vs RapidAPI — where to get what
+
+| | GitHub (`main`) | RapidAPI |
+|---|---|---|
+| **What you get** | Source code — self-host it yourself | Live hosted API with auth and billing |
+| **Plans** | None — just code | BASIC free (100/mo), PRO $19 (500), ULTRA $49 (2,000), MEGA $99 (10,000) |
+| **AI key** | You bring your own `GEMINI_API_KEY` | Included — the service calls Google Gemini for you |
+| **Endpoint** | Your own Railway/Render/etc. instance | `https://replypilot-ai.p.rapidapi.com/api/v1/...` |
+| **Who pays** | You pay your own hosting | You pay RapidAPI per plan; the owner gets paid |
+
+**Bottom line:** GitHub is open-source code only. If you want the managed, rate-limited, billed API — with a free BASIC tier — subscribe on [RapidAPI](https://rapidapi.com/furceanulucian/api/replypilot-ai). Downloading from GitHub does not give you any RapidAPI plan or access to the hosted endpoint.
+
 ## Project documentation
 
 - [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) - endpoint, auth and error reference
