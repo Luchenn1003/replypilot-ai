@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="ReplyPilot AI logo" width="96" align="right" />
+
 # ReplyPilot AI
 
 AI business communication and enquiry intelligence API, sold as a subscription product on [RapidAPI](https://rapidapi.com/furceanulucian/api/replypilot-ai). Send a customer message to one of six `POST` endpoints and get structured output back as JSON.
@@ -78,6 +80,12 @@ Then open `http://127.0.0.1:8000/docs`, or call an endpoint:
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/classify -H "Content-Type: application/json" -H "X-API-Key: local-key" -d "{\"message\":\"Where is my order?\"}"
 ```
+
+## Quick start examples
+
+- Node.js 18+: `RAPIDAPI_KEY=your_key node examples/nodejs_quickstart.mjs`
+- Python: `pip install httpx` then `RAPIDAPI_KEY=your_key python examples/python_quickstart.py`
+- Step-by-step guide with real responses: [docs/TUTORIAL_SUPPORT_TRIAGE.md](docs/TUTORIAL_SUPPORT_TRIAGE.md)
 
 ## Tests
 
