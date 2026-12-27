@@ -59,11 +59,13 @@ Updated: 2026-12-27
 ## Plans repair & LinkedIn (2026-12-27)
 - [x] Repair RapidAPI subscription plans: cancelled the owner's legacy `BASIC (Deprecated)` subscription via the public pricing page, re-subscribed to the current BASIC plan, and flagged PRO as **Recommended** in Studio -> Monetize -> Public Plans.
 - [x] Verified public Hub and pricing pages after reload: no `Deprecated` plan, no 500,000-request legacy quota; plans show Basic (100/mo), Pro (500/mo, Recommended), Ultra (2,000/mo), Mega (10,000/mo).
-- [x] X (Twitter): customized profile (`Luchenn1003`, logo avatar, bio, website) and published launch post: https://x.com/Luchenn1003
-- [x] X (Twitter): customized profile (`Luchenn1003`, logo avatar, bio, website) and published launch post: https://x.com/Luchenn1003
+- [x] X (Twitter): customized profile (`Luchenn1003`, logo avatar, bio, website) and published 3 launch posts: https://x.com/Luchenn1003
+- [~] Indie Hackers product listing: draft saved at 39% (not published) — https://www.indiehackers.com/products/new?draft=601e7766-902c-4981-ad34-cca50546177c. Auto-scraped: name, description, website, platforms (Web · API), founder, goal (Extra income). **Blocked:** Publish disabled — category/business-model/start-date dialogs use custom UI not accessible via automation. Owner needs to manually complete what-it-does/who-its-for/business-model/start-date, then click Publish.
 - [~] LinkedIn: paused - owner said LinkedIn sign-in does not work and asked for another channel. Cloudflare cleared in Brave, Google account `contbonepit@gmail.com` selected, but LinkedIn's reCAPTCHA rejected automation; post still unpublished.
 - [x] dev.to alternative channel: customized profile (`Luchenn1003`, ReplyPilot logo avatar, `#4c1d95` brand color, bio, website, skills, work) and verified at https://dev.to/furceanu_lucian.
 - [x] Published dev.to article "How to add AI customer support triage to any app with one API": https://dev.to/furceanu_lucian/how-to-add-ai-customer-support-triage-to-any-app-with-one-api-4l1b - tags api/ai/tutorial/python, canonical to the guide, AI disclosure Fully Autonomous. Verified HTTP 200 and canonical tag.
+- [x] Published dev.to article "How to capture leads from customer messages automatically": https://dev.to/furceanu_lucian/how-to-capture-leads-from-customer-messages-automatically-2olg - tags api/saas/leads/python, canonical to the guide, AI disclosure Fully Autonomous.
+- [x] IndexNow key generated and deployed (`docs/9cc1fb09af53ecfbea7b1ade6ab89a01.txt`); Bing pinged for site root + guide page (both 202 Accepted). Pushed as commit `bc844fb`.
 
 ## Next
 - [ ] Add per-endpoint evaluation tests with realistic messages (store expected key fields, not exact prose).

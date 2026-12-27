@@ -22,6 +22,13 @@
 - Generated IndexNow key `9cc1fb09af53ecfbea7b1ade6ab89a01` and key file `docs/9cc1fb09af53ecfbea7b1ade6ab89a01.txt`.
 - Pinging Bing with site root and guide URLs once pushed.
 
+### Indie Hackers product listing (draft saved, not published)
+- Navigated to `indiehackers.com/products/new` via Brave (logged in as Luchenn1003).
+- Draft created at `https://www.indiehackers.com/products/new?draft=601e7766-902c-4981-ad34-cca50546177c`.
+- Auto-scraped landing page: name, description, website, platforms (Web · API), founder (Luchenn1003), goal (Extra income).
+- **Blocked:** Publish disabled at 39% — category/business-model/start-date dialogs use custom UI not accessible via browse tool. Draft saved but not published.
+- User needs to manually complete: what it does, who it's for, business model, start date, then click Publish.
+
 ### Alternative distribution channel: dev.to (owner-approved after LinkedIn failed)
 - Owner said LinkedIn sign-in did not work and asked to use another way to promote, then asked to customize the dev.to profile with name `Luchenn1003`.
 - Using `browse` on the owner's Brave browser, the existing dev.to session was already signed in as `@furceanu_lucian`.
