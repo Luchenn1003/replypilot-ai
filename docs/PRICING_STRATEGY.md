@@ -1,0 +1,42 @@
+# Pricing Strategy
+
+## Current plans (live on RapidAPI Studio)
+
+| Plan | Price / month | Included requests | Effective price per 1,000 requests | Positioning |
+|---|---|---|---|---|
+| BASIC | $0 | 100 | - | Free trial / hobby testing |
+| PRO | $19 | 500 | $38.00 | Solo founders, small support teams |
+| ULTRA | $49 | 2,000 | $24.50 | Growing support / sales teams |
+| MEGA | $99 | 10,000 | $9.90 | High-volume automation |
+
+A legacy `BASIC (Deprecated)` free plan from RapidAPI's default setup is still visible on the Hub and cannot be edited in Studio.
+
+## Rationale
+
+- **Freemium with a capped free tier.** 100 requests/month is enough to integrate and validate, not enough to run a production support desk. Before this change the free plan carried the default 500,000 request allowance, which would have cannibalized paid tiers.
+- **Volume discount as the upgrade driver.** Effective price per 1,000 requests falls from $38 (PRO) to $24.50 (ULTRA) to $9.90 (MEGA), so heavier users are rewarded for upgrading rather than leaving.
+- **Price anchoring.** MEGA at $99 sits above ULTRA at $49 and PRO at $19; PRO looks accessible while ULTRA/MEGA capture the value of volume.
+- **Marginal cost is near zero today** (mock provider) and still small with a real LLM (see `COST_ANALYSIS.md`), so gross margins stay high at every tier after RapidAPI's platform fee.
+
+## Positioning against alternatives
+
+- **Building on raw LLM APIs:** the buyer pays per token and still writes prompts, schema validation, error handling and hosting. ReplyPilot bundles six ready endpoints for a flat monthly fee.
+- **Helpdesk AI suites (Zendesk/Intercom/Freshdesk AI add-ons):** higher price, tied to one helpdesk; ReplyPilot is API-first and channel-agnostic.
+- **Other RapidAPI AI wrapper APIs:** often per-call or per-word pricing with inconsistent JSON; ReplyPilot's predictable monthly quota and uniform `{success, data}` envelope is easy to budget.
+
+## Guardrails before real AI is enabled
+
+- Until `OpenAIProvider` is implemented and approved, represent the product honestly (README and docs state mock data; consider marking the listing as beta).
+- With a real model, estimate LLM cost per request (~$0.0001-$0.0005 at small-model prices, see `COST_ANALYSIS.md`); even 10,000 MEGA requests should stay well under $5 in model cost.
+- If heavy users concentrate on the most verbose endpoint (`draft-reply`), revisit quota or add per-endpoint limits/overage rather than raising headline prices.
+
+## Future levers
+
+1. Add a higher tier (e.g., 50,000 requests) only after MEGA sells consistently.
+2. Offer annual pricing (2 months free) once monthly volume justifies it.
+3. Consider pay-per-use for low-frequency developers if the free tier converts poorly.
+
+## Open questions for the owner
+
+- Is $19/500 the right entry price, or would $9/250 lower the first paid step? (Keep in mind RapidAPI's minimum price rules and payment fees.)
+- Should the free tier stay at 100 requests/month?

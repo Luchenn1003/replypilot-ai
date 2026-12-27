@@ -3,14 +3,17 @@
 AI Business Communication and Enquiry Intelligence API.
 Exposed on RapidAPI via the Railway upstream URL.
 """
-from fastapi import FastAPI, Depends, HTTPException, Header
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field
+import os
+import secrets
 from typing import Optional
 
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field
+
 from .middleware.rate_limit import RateLimiter
-from .providers.mock import MockAIProvider
 from .providers.base import AIProvider
+from .providers.mock import MockAIProvider
 
 app = FastAPI(
     title="ReplyPilot AI",
@@ -24,12 +27,12 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Single shared rate limiter instance (120 requests / 60 seconds per client)
+# Single shared rate limiter instance (120 requests / 60 seconds per client).
 rate_limiter = RateLimiter(max_requests=120, window_seconds=60)
 
 
@@ -38,13 +41,19 @@ async def rate_limit_middleware(request, call_next):
     return await rate_limiter.middleware(request, call_next)
 
 
-# AI Provider (swap to OpenAIProvider once an OpenAI key is configured)
+# AI provider. The mock provider returns deterministic sample data and is the
+# default until the owner approves an LLM budget/API key and a real provider
+# implementation is wired in.
 ai_provider: AIProvider = MockAIProvider()
 
 
 class MessageRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    message: str = Field(min_length=1, max_length=5000, description="The message or text to process")
+    message: str = Field(
+        min_length=1,
+        max_length=5000,
+        description="The customer message or text to process (1-5000 characters).",
+    )
 
 
 class MessageResponse(BaseModel):
@@ -52,18 +61,50 @@ class MessageResponse(BaseModel):
     data: dict
 
 
+def _env(name: str) -> str:
+    return os.environ.get(name, "").strip()
+
+
+def _safe_equals(provided: str, expected: str) -> bool:
+    """Constant-time string comparison that tolerates non-ASCII headers."""
+    return secrets.compare_digest(provided.encode("utf-8"), expected.encode("utf-8"))
+
+
 def require_api_key(
-    x_rapidapi_key: Optional[str] = Header(None, alias="X-RapidAPI-Key"),
+    x_rapidapi_proxy_secret: Optional[str] = Header(None, alias="X-RapidAPI-Proxy-Secret"),
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> str:
-    """Accept either the RapidAPI gateway key or a direct X-API-Key header."""
-    key = x_rapidapi_key or x_api_key
-    if not key:
+    """Authorize a request.
+
+    * Calls proxied by RapidAPI carry the per-API `X-RapidAPI-Proxy-Secret`
+      header. RapidAPI validates the subscriber's `X-RapidAPI-Key` at the
+      gateway and adds the proxy secret on the way to this upstream.
+    * Direct calls to the Railway URL must send `X-API-Key` matching the
+      `APP_API_KEY` environment variable (intended for owner testing only).
+    """
+    proxy_secret = _env("RAPIDAPI_PROXY_SECRET")
+    app_key = _env("APP_API_KEY")
+
+    if proxy_secret and x_rapidapi_proxy_secret and _safe_equals(
+        x_rapidapi_proxy_secret, proxy_secret
+    ):
+        return "rapidapi"
+    if app_key and x_api_key and _safe_equals(x_api_key, app_key):
+        return "direct"
+
+    if not proxy_secret and not app_key:
+        # Fail closed rather than leaving the API open when misconfigured.
         raise HTTPException(
-            status_code=401,
-            detail="API key required. Subscribe on RapidAPI to receive your X-RapidAPI-Key.",
+            status_code=503,
+            detail="API authentication is not configured on the server.",
         )
-    return key
+    raise HTTPException(
+        status_code=401,
+        detail=(
+            "Invalid or missing API credentials. Subscribe on RapidAPI and send "
+            "X-RapidAPI-Key, or send a valid X-API-Key for direct access."
+        ),
+    )
 
 
 @app.post("/api/v1/classify", summary="Classify Enquiry")
@@ -113,6 +154,6 @@ async def health_check():
     return {"status": "healthy", "service": "ReplyPilot AI"}
 
 
-@app.get("/")
+@app.get("/", summary="API Root")
 async def root():
     return {"message": "ReplyPilot AI API", "version": "1.0.0", "docs": "/docs"}
